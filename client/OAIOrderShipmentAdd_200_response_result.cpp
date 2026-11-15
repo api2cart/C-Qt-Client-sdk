@@ -36,6 +36,9 @@ void OAIOrderShipmentAdd_200_response_result::initializeModel() {
 
     m_shipment_id_isSet = false;
     m_shipment_id_isValid = false;
+
+    m_additional_fields_isSet = false;
+    m_additional_fields_isValid = false;
 }
 
 void OAIOrderShipmentAdd_200_response_result::fromJson(QString jsonString) {
@@ -49,6 +52,9 @@ void OAIOrderShipmentAdd_200_response_result::fromJsonObject(QJsonObject json) {
 
     m_shipment_id_isValid = ::OpenAPI::fromJsonValue(m_shipment_id, json[QString("shipment_id")]);
     m_shipment_id_isSet = !json[QString("shipment_id")].isNull() && m_shipment_id_isValid;
+
+    m_additional_fields_isValid = ::OpenAPI::fromJsonValue(m_additional_fields, json[QString("additional_fields")]);
+    m_additional_fields_isSet = !json[QString("additional_fields")].isNull() && m_additional_fields_isValid;
 }
 
 QString OAIOrderShipmentAdd_200_response_result::asJson() const {
@@ -62,6 +68,9 @@ QJsonObject OAIOrderShipmentAdd_200_response_result::asJsonObject() const {
     QJsonObject obj;
     if (m_shipment_id_isSet) {
         obj.insert(QString("shipment_id"), ::OpenAPI::toJsonValue(m_shipment_id));
+    }
+    if (m_additional_fields_isSet) {
+        obj.insert(QString("additional_fields"), ::OpenAPI::toJsonValue(m_additional_fields));
     }
     return obj;
 }
@@ -82,10 +91,31 @@ bool OAIOrderShipmentAdd_200_response_result::is_shipment_id_Valid() const{
     return m_shipment_id_isValid;
 }
 
+OAIObject OAIOrderShipmentAdd_200_response_result::getAdditionalFields() const {
+    return m_additional_fields;
+}
+void OAIOrderShipmentAdd_200_response_result::setAdditionalFields(const OAIObject &additional_fields) {
+    m_additional_fields = additional_fields;
+    m_additional_fields_isSet = true;
+}
+
+bool OAIOrderShipmentAdd_200_response_result::is_additional_fields_Set() const{
+    return m_additional_fields_isSet;
+}
+
+bool OAIOrderShipmentAdd_200_response_result::is_additional_fields_Valid() const{
+    return m_additional_fields_isValid;
+}
+
 bool OAIOrderShipmentAdd_200_response_result::isSet() const {
     bool isObjectUpdated = false;
     do {
         if (m_shipment_id_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_additional_fields_isSet) {
             isObjectUpdated = true;
             break;
         }

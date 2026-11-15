@@ -167,6 +167,7 @@ HEADERS += \
     $${PWD}/OAIModel_Response_Order_Count.h \
     $${PWD}/OAIModel_Response_Order_FinancialStatus_List.h \
     $${PWD}/OAIModel_Response_Order_FulfillmentStatus_List.h \
+    $${PWD}/OAIModel_Response_Order_Invoice_List.h \
     $${PWD}/OAIModel_Response_Order_List.h \
     $${PWD}/OAIModel_Response_Order_PreestimateShipping_List.h \
     $${PWD}/OAIModel_Response_Order_Shipment_Event_List.h \
@@ -244,6 +245,10 @@ HEADERS += \
     $${PWD}/OAIOrder_Calculate_ShippingRate.h \
     $${PWD}/OAIOrder_Calculate_Subtotal.h \
     $${PWD}/OAIOrder_Calculate_Tax.h \
+    $${PWD}/OAIOrder_Invoice.h \
+    $${PWD}/OAIOrder_Invoice_Comment.h \
+    $${PWD}/OAIOrder_Invoice_Item.h \
+    $${PWD}/OAIOrder_Invoice_Totals.h \
     $${PWD}/OAIOrder_Item.h \
     $${PWD}/OAIOrder_Item_Option.h \
     $${PWD}/OAIOrder_PaymentMethod.h \
@@ -402,6 +407,7 @@ HEADERS += \
     $${PWD}/OAIResponse_Order_Count_Result.h \
     $${PWD}/OAIResponse_Order_FinancialStatus_List_Result.h \
     $${PWD}/OAIResponse_Order_FulfillmentStatus_List_Result.h \
+    $${PWD}/OAIResponse_Order_Invoice_List_Result.h \
     $${PWD}/OAIResponse_Order_List_Result.h \
     $${PWD}/OAIResponse_Order_PreestimateShipping_List_Result.h \
     $${PWD}/OAIResponse_Order_Shipment_Event_List_Result.h \
@@ -652,6 +658,7 @@ SOURCES += \
     $${PWD}/OAIModel_Response_Order_Count.cpp \
     $${PWD}/OAIModel_Response_Order_FinancialStatus_List.cpp \
     $${PWD}/OAIModel_Response_Order_FulfillmentStatus_List.cpp \
+    $${PWD}/OAIModel_Response_Order_Invoice_List.cpp \
     $${PWD}/OAIModel_Response_Order_List.cpp \
     $${PWD}/OAIModel_Response_Order_PreestimateShipping_List.cpp \
     $${PWD}/OAIModel_Response_Order_Shipment_Event_List.cpp \
@@ -729,6 +736,10 @@ SOURCES += \
     $${PWD}/OAIOrder_Calculate_ShippingRate.cpp \
     $${PWD}/OAIOrder_Calculate_Subtotal.cpp \
     $${PWD}/OAIOrder_Calculate_Tax.cpp \
+    $${PWD}/OAIOrder_Invoice.cpp \
+    $${PWD}/OAIOrder_Invoice_Comment.cpp \
+    $${PWD}/OAIOrder_Invoice_Item.cpp \
+    $${PWD}/OAIOrder_Invoice_Totals.cpp \
     $${PWD}/OAIOrder_Item.cpp \
     $${PWD}/OAIOrder_Item_Option.cpp \
     $${PWD}/OAIOrder_PaymentMethod.cpp \
@@ -887,6 +898,7 @@ SOURCES += \
     $${PWD}/OAIResponse_Order_Count_Result.cpp \
     $${PWD}/OAIResponse_Order_FinancialStatus_List_Result.cpp \
     $${PWD}/OAIResponse_Order_FulfillmentStatus_List_Result.cpp \
+    $${PWD}/OAIResponse_Order_Invoice_List_Result.cpp \
     $${PWD}/OAIResponse_Order_List_Result.cpp \
     $${PWD}/OAIResponse_Order_PreestimateShipping_List_Result.cpp \
     $${PWD}/OAIResponse_Order_Shipment_Event_List_Result.cpp \

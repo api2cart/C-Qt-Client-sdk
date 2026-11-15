@@ -359,6 +359,8 @@ client/OAIModel_Response_Order_FinancialStatus_List.cpp
 client/OAIModel_Response_Order_FinancialStatus_List.h
 client/OAIModel_Response_Order_FulfillmentStatus_List.cpp
 client/OAIModel_Response_Order_FulfillmentStatus_List.h
+client/OAIModel_Response_Order_Invoice_List.cpp
+client/OAIModel_Response_Order_Invoice_List.h
 client/OAIModel_Response_Order_List.cpp
 client/OAIModel_Response_Order_List.h
 client/OAIModel_Response_Order_PreestimateShipping_List.cpp
@@ -518,6 +520,14 @@ client/OAIOrder_Calculate_Subtotal.cpp
 client/OAIOrder_Calculate_Subtotal.h
 client/OAIOrder_Calculate_Tax.cpp
 client/OAIOrder_Calculate_Tax.h
+client/OAIOrder_Invoice.cpp
+client/OAIOrder_Invoice.h
+client/OAIOrder_Invoice_Comment.cpp
+client/OAIOrder_Invoice_Comment.h
+client/OAIOrder_Invoice_Item.cpp
+client/OAIOrder_Invoice_Item.h
+client/OAIOrder_Invoice_Totals.cpp
+client/OAIOrder_Invoice_Totals.h
 client/OAIOrder_Item.cpp
 client/OAIOrder_Item.h
 client/OAIOrder_Item_Option.cpp
@@ -836,6 +846,8 @@ client/OAIResponse_Order_FinancialStatus_List_Result.cpp
 client/OAIResponse_Order_FinancialStatus_List_Result.h
 client/OAIResponse_Order_FulfillmentStatus_List_Result.cpp
 client/OAIResponse_Order_FulfillmentStatus_List_Result.h
+client/OAIResponse_Order_Invoice_List_Result.cpp
+client/OAIResponse_Order_Invoice_List_Result.h
 client/OAIResponse_Order_List_Result.cpp
 client/OAIResponse_Order_List_Result.h
 client/OAIResponse_Order_PreestimateShipping_List_Result.cpp

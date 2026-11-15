@@ -21,6 +21,7 @@
 
 #include <QJsonObject>
 
+#include "OAIObject.h"
 #include <QString>
 
 #include "OAIEnum.h"
@@ -44,6 +45,11 @@ public:
     bool is_shipment_id_Set() const;
     bool is_shipment_id_Valid() const;
 
+    OAIObject getAdditionalFields() const;
+    void setAdditionalFields(const OAIObject &additional_fields);
+    bool is_additional_fields_Set() const;
+    bool is_additional_fields_Valid() const;
+
     virtual bool isSet() const override;
     virtual bool isValid() const override;
 
@@ -53,6 +59,10 @@ private:
     QString m_shipment_id;
     bool m_shipment_id_isSet;
     bool m_shipment_id_isValid;
+
+    OAIObject m_additional_fields;
+    bool m_additional_fields_isSet;
+    bool m_additional_fields_isValid;
 };
 
 } // namespace OpenAPI

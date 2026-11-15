@@ -26,6 +26,7 @@
 #include "OAIModel_Response_Order_Count.h"
 #include "OAIModel_Response_Order_FinancialStatus_List.h"
 #include "OAIModel_Response_Order_FulfillmentStatus_List.h"
+#include "OAIModel_Response_Order_Invoice_List.h"
 #include "OAIModel_Response_Order_List.h"
 #include "OAIModel_Response_Order_PreestimateShipping_List.h"
 #include "OAIModel_Response_Order_Shipment_Event_List.h"
@@ -172,6 +173,20 @@ public:
     * @param[in]  oai_order_invoice_add OAIOrderInvoiceAdd [required]
     */
     virtual void orderInvoiceAdd(const OAIOrderInvoiceAdd &oai_order_invoice_add);
+
+    /**
+    * @param[in]  count qint32 [optional]
+    * @param[in]  page_cursor QString [optional]
+    * @param[in]  order_ids QString [optional]
+    * @param[in]  ids QString [optional]
+    * @param[in]  store_id QString [optional]
+    * @param[in]  created_from QString [optional]
+    * @param[in]  created_to QString [optional]
+    * @param[in]  modified_from QString [optional]
+    * @param[in]  modified_to QString [optional]
+    * @param[in]  response_fields QString [optional]
+    */
+    virtual void orderInvoiceList(const ::OpenAPI::OptionalParam<qint32> &count = ::OpenAPI::OptionalParam<qint32>(), const ::OpenAPI::OptionalParam<QString> &page_cursor = ::OpenAPI::OptionalParam<QString>(), const ::OpenAPI::OptionalParam<QString> &order_ids = ::OpenAPI::OptionalParam<QString>(), const ::OpenAPI::OptionalParam<QString> &ids = ::OpenAPI::OptionalParam<QString>(), const ::OpenAPI::OptionalParam<QString> &store_id = ::OpenAPI::OptionalParam<QString>(), const ::OpenAPI::OptionalParam<QString> &created_from = ::OpenAPI::OptionalParam<QString>(), const ::OpenAPI::OptionalParam<QString> &created_to = ::OpenAPI::OptionalParam<QString>(), const ::OpenAPI::OptionalParam<QString> &modified_from = ::OpenAPI::OptionalParam<QString>(), const ::OpenAPI::OptionalParam<QString> &modified_to = ::OpenAPI::OptionalParam<QString>(), const ::OpenAPI::OptionalParam<QString> &response_fields = ::OpenAPI::OptionalParam<QString>());
 
     /**
     * @param[in]  start qint32 [optional]
@@ -387,6 +402,7 @@ private:
     void orderFulfillmentStatusListCallback(OAIHttpRequestWorker *worker);
     void orderInfoCallback(OAIHttpRequestWorker *worker);
     void orderInvoiceAddCallback(OAIHttpRequestWorker *worker);
+    void orderInvoiceListCallback(OAIHttpRequestWorker *worker);
     void orderListCallback(OAIHttpRequestWorker *worker);
     void orderPreestimateShippingListCallback(OAIHttpRequestWorker *worker);
     void orderRefundAddCallback(OAIHttpRequestWorker *worker);
@@ -416,6 +432,7 @@ Q_SIGNALS:
     void orderFulfillmentStatusListSignal(OAIModel_Response_Order_FulfillmentStatus_List summary);
     void orderInfoSignal(OAIOrderInfo_200_response summary);
     void orderInvoiceAddSignal(OAIAttributeAdd_200_response summary);
+    void orderInvoiceListSignal(OAIModel_Response_Order_Invoice_List summary);
     void orderListSignal(OAIModel_Response_Order_List summary);
     void orderPreestimateShippingListSignal(OAIModel_Response_Order_PreestimateShipping_List summary);
     void orderRefundAddSignal(OAIOrderRefundAdd_200_response summary);
@@ -444,6 +461,7 @@ Q_SIGNALS:
     void orderFulfillmentStatusListSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Order_FulfillmentStatus_List summary);
     void orderInfoSignalFull(OAIHttpRequestWorker *worker, OAIOrderInfo_200_response summary);
     void orderInvoiceAddSignalFull(OAIHttpRequestWorker *worker, OAIAttributeAdd_200_response summary);
+    void orderInvoiceListSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Order_Invoice_List summary);
     void orderListSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Order_List summary);
     void orderPreestimateShippingListSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Order_PreestimateShipping_List summary);
     void orderRefundAddSignalFull(OAIHttpRequestWorker *worker, OAIOrderRefundAdd_200_response summary);
@@ -487,6 +505,9 @@ Q_SIGNALS:
     Q_DECL_DEPRECATED_X("Use orderInvoiceAddSignalError() instead")
     void orderInvoiceAddSignalE(OAIAttributeAdd_200_response summary, QNetworkReply::NetworkError error_type, QString error_str);
     void orderInvoiceAddSignalError(OAIAttributeAdd_200_response summary, QNetworkReply::NetworkError error_type, const QString &error_str);
+    Q_DECL_DEPRECATED_X("Use orderInvoiceListSignalError() instead")
+    void orderInvoiceListSignalE(OAIModel_Response_Order_Invoice_List summary, QNetworkReply::NetworkError error_type, QString error_str);
+    void orderInvoiceListSignalError(OAIModel_Response_Order_Invoice_List summary, QNetworkReply::NetworkError error_type, const QString &error_str);
     Q_DECL_DEPRECATED_X("Use orderListSignalError() instead")
     void orderListSignalE(OAIModel_Response_Order_List summary, QNetworkReply::NetworkError error_type, QString error_str);
     void orderListSignalError(OAIModel_Response_Order_List summary, QNetworkReply::NetworkError error_type, const QString &error_str);
@@ -566,6 +587,9 @@ Q_SIGNALS:
     Q_DECL_DEPRECATED_X("Use orderInvoiceAddSignalErrorFull() instead")
     void orderInvoiceAddSignalEFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, QString error_str);
     void orderInvoiceAddSignalErrorFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, const QString &error_str);
+    Q_DECL_DEPRECATED_X("Use orderInvoiceListSignalErrorFull() instead")
+    void orderInvoiceListSignalEFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, QString error_str);
+    void orderInvoiceListSignalErrorFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, const QString &error_str);
     Q_DECL_DEPRECATED_X("Use orderListSignalErrorFull() instead")
     void orderListSignalEFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, QString error_str);
     void orderListSignalErrorFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, const QString &error_str);

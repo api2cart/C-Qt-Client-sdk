@@ -176,6 +176,7 @@ add_library(${PROJECT_NAME}
   OAIModel_Response_Order_Count.h
   OAIModel_Response_Order_FinancialStatus_List.h
   OAIModel_Response_Order_FulfillmentStatus_List.h
+  OAIModel_Response_Order_Invoice_List.h
   OAIModel_Response_Order_List.h
   OAIModel_Response_Order_PreestimateShipping_List.h
   OAIModel_Response_Order_Shipment_Event_List.h
@@ -253,6 +254,10 @@ add_library(${PROJECT_NAME}
   OAIOrder_Calculate_ShippingRate.h
   OAIOrder_Calculate_Subtotal.h
   OAIOrder_Calculate_Tax.h
+  OAIOrder_Invoice.h
+  OAIOrder_Invoice_Comment.h
+  OAIOrder_Invoice_Item.h
+  OAIOrder_Invoice_Totals.h
   OAIOrder_Item.h
   OAIOrder_Item_Option.h
   OAIOrder_PaymentMethod.h
@@ -411,6 +416,7 @@ add_library(${PROJECT_NAME}
   OAIResponse_Order_Count_Result.h
   OAIResponse_Order_FinancialStatus_List_Result.h
   OAIResponse_Order_FulfillmentStatus_List_Result.h
+  OAIResponse_Order_Invoice_List_Result.h
   OAIResponse_Order_List_Result.h
   OAIResponse_Order_PreestimateShipping_List_Result.h
   OAIResponse_Order_Shipment_Event_List_Result.h
@@ -656,6 +662,7 @@ add_library(${PROJECT_NAME}
   OAIModel_Response_Order_Count.cpp
   OAIModel_Response_Order_FinancialStatus_List.cpp
   OAIModel_Response_Order_FulfillmentStatus_List.cpp
+  OAIModel_Response_Order_Invoice_List.cpp
   OAIModel_Response_Order_List.cpp
   OAIModel_Response_Order_PreestimateShipping_List.cpp
   OAIModel_Response_Order_Shipment_Event_List.cpp
@@ -733,6 +740,10 @@ add_library(${PROJECT_NAME}
   OAIOrder_Calculate_ShippingRate.cpp
   OAIOrder_Calculate_Subtotal.cpp
   OAIOrder_Calculate_Tax.cpp
+  OAIOrder_Invoice.cpp
+  OAIOrder_Invoice_Comment.cpp
+  OAIOrder_Invoice_Item.cpp
+  OAIOrder_Invoice_Totals.cpp
   OAIOrder_Item.cpp
   OAIOrder_Item_Option.cpp
   OAIOrder_PaymentMethod.cpp
@@ -891,6 +902,7 @@ add_library(${PROJECT_NAME}
   OAIResponse_Order_Count_Result.cpp
   OAIResponse_Order_FinancialStatus_List_Result.cpp
   OAIResponse_Order_FulfillmentStatus_List_Result.cpp
+  OAIResponse_Order_Invoice_List_Result.cpp
   OAIResponse_Order_List_Result.cpp
   OAIResponse_Order_PreestimateShipping_List_Result.cpp
   OAIResponse_Order_Shipment_Event_List_Result.cpp
