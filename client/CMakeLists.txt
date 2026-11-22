@@ -218,6 +218,7 @@ add_library(${PROJECT_NAME}
   OAIOrderCalculate_order_item_inner_order_item_option_inner.h
   OAIOrderInfo_200_response.h
   OAIOrderInvoiceAdd.h
+  OAIOrderInvoiceAdd_items_inner.h
   OAIOrderPreestimateShippingList.h
   OAIOrderPreestimateShippingList_order_item_inner.h
   OAIOrderPreestimateShippingList_order_item_inner_order_item_option_inner.h
@@ -704,6 +705,7 @@ add_library(${PROJECT_NAME}
   OAIOrderCalculate_order_item_inner_order_item_option_inner.cpp
   OAIOrderInfo_200_response.cpp
   OAIOrderInvoiceAdd.cpp
+  OAIOrderInvoiceAdd_items_inner.cpp
   OAIOrderPreestimateShippingList.cpp
   OAIOrderPreestimateShippingList_order_item_inner.cpp
   OAIOrderPreestimateShippingList_order_item_inner_order_item_option_inner.cpp

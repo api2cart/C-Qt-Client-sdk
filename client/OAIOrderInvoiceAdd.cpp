@@ -37,11 +37,26 @@ void OAIOrderInvoiceAdd::initializeModel() {
     m_order_id_isSet = false;
     m_order_id_isValid = false;
 
-    m_shipment_id_isSet = false;
-    m_shipment_id_isValid = false;
-
     m_store_id_isSet = false;
     m_store_id_isValid = false;
+
+    m_items_isSet = false;
+    m_items_isValid = false;
+
+    m_comment_isSet = false;
+    m_comment_isValid = false;
+
+    m_send_notifications_isSet = false;
+    m_send_notifications_isValid = false;
+
+    m_is_online_isSet = false;
+    m_is_online_isValid = false;
+
+    m_order_status_isSet = false;
+    m_order_status_isValid = false;
+
+    m_shipment_id_isSet = false;
+    m_shipment_id_isValid = false;
 
     m_number_isSet = false;
     m_number_isValid = false;
@@ -80,11 +95,26 @@ void OAIOrderInvoiceAdd::fromJsonObject(QJsonObject json) {
     m_order_id_isValid = ::OpenAPI::fromJsonValue(m_order_id, json[QString("order_id")]);
     m_order_id_isSet = !json[QString("order_id")].isNull() && m_order_id_isValid;
 
-    m_shipment_id_isValid = ::OpenAPI::fromJsonValue(m_shipment_id, json[QString("shipment_id")]);
-    m_shipment_id_isSet = !json[QString("shipment_id")].isNull() && m_shipment_id_isValid;
-
     m_store_id_isValid = ::OpenAPI::fromJsonValue(m_store_id, json[QString("store_id")]);
     m_store_id_isSet = !json[QString("store_id")].isNull() && m_store_id_isValid;
+
+    m_items_isValid = ::OpenAPI::fromJsonValue(m_items, json[QString("items")]);
+    m_items_isSet = !json[QString("items")].isNull() && m_items_isValid;
+
+    m_comment_isValid = ::OpenAPI::fromJsonValue(m_comment, json[QString("comment")]);
+    m_comment_isSet = !json[QString("comment")].isNull() && m_comment_isValid;
+
+    m_send_notifications_isValid = ::OpenAPI::fromJsonValue(m_send_notifications, json[QString("send_notifications")]);
+    m_send_notifications_isSet = !json[QString("send_notifications")].isNull() && m_send_notifications_isValid;
+
+    m_is_online_isValid = ::OpenAPI::fromJsonValue(m_is_online, json[QString("is_online")]);
+    m_is_online_isSet = !json[QString("is_online")].isNull() && m_is_online_isValid;
+
+    m_order_status_isValid = ::OpenAPI::fromJsonValue(m_order_status, json[QString("order_status")]);
+    m_order_status_isSet = !json[QString("order_status")].isNull() && m_order_status_isValid;
+
+    m_shipment_id_isValid = ::OpenAPI::fromJsonValue(m_shipment_id, json[QString("shipment_id")]);
+    m_shipment_id_isSet = !json[QString("shipment_id")].isNull() && m_shipment_id_isValid;
 
     m_number_isValid = ::OpenAPI::fromJsonValue(m_number, json[QString("number")]);
     m_number_isSet = !json[QString("number")].isNull() && m_number_isValid;
@@ -123,11 +153,26 @@ QJsonObject OAIOrderInvoiceAdd::asJsonObject() const {
     if (m_order_id_isSet) {
         obj.insert(QString("order_id"), ::OpenAPI::toJsonValue(m_order_id));
     }
-    if (m_shipment_id_isSet) {
-        obj.insert(QString("shipment_id"), ::OpenAPI::toJsonValue(m_shipment_id));
-    }
     if (m_store_id_isSet) {
         obj.insert(QString("store_id"), ::OpenAPI::toJsonValue(m_store_id));
+    }
+    if (m_items.size() > 0) {
+        obj.insert(QString("items"), ::OpenAPI::toJsonValue(m_items));
+    }
+    if (m_comment_isSet) {
+        obj.insert(QString("comment"), ::OpenAPI::toJsonValue(m_comment));
+    }
+    if (m_send_notifications_isSet) {
+        obj.insert(QString("send_notifications"), ::OpenAPI::toJsonValue(m_send_notifications));
+    }
+    if (m_is_online_isSet) {
+        obj.insert(QString("is_online"), ::OpenAPI::toJsonValue(m_is_online));
+    }
+    if (m_order_status_isSet) {
+        obj.insert(QString("order_status"), ::OpenAPI::toJsonValue(m_order_status));
+    }
+    if (m_shipment_id_isSet) {
+        obj.insert(QString("shipment_id"), ::OpenAPI::toJsonValue(m_shipment_id));
     }
     if (m_number_isSet) {
         obj.insert(QString("number"), ::OpenAPI::toJsonValue(m_number));
@@ -172,22 +217,6 @@ bool OAIOrderInvoiceAdd::is_order_id_Valid() const{
     return m_order_id_isValid;
 }
 
-QString OAIOrderInvoiceAdd::getShipmentId() const {
-    return m_shipment_id;
-}
-void OAIOrderInvoiceAdd::setShipmentId(const QString &shipment_id) {
-    m_shipment_id = shipment_id;
-    m_shipment_id_isSet = true;
-}
-
-bool OAIOrderInvoiceAdd::is_shipment_id_Set() const{
-    return m_shipment_id_isSet;
-}
-
-bool OAIOrderInvoiceAdd::is_shipment_id_Valid() const{
-    return m_shipment_id_isValid;
-}
-
 QString OAIOrderInvoiceAdd::getStoreId() const {
     return m_store_id;
 }
@@ -202,6 +231,102 @@ bool OAIOrderInvoiceAdd::is_store_id_Set() const{
 
 bool OAIOrderInvoiceAdd::is_store_id_Valid() const{
     return m_store_id_isValid;
+}
+
+QList<OAIOrderInvoiceAdd_items_inner> OAIOrderInvoiceAdd::getItems() const {
+    return m_items;
+}
+void OAIOrderInvoiceAdd::setItems(const QList<OAIOrderInvoiceAdd_items_inner> &items) {
+    m_items = items;
+    m_items_isSet = true;
+}
+
+bool OAIOrderInvoiceAdd::is_items_Set() const{
+    return m_items_isSet;
+}
+
+bool OAIOrderInvoiceAdd::is_items_Valid() const{
+    return m_items_isValid;
+}
+
+QString OAIOrderInvoiceAdd::getComment() const {
+    return m_comment;
+}
+void OAIOrderInvoiceAdd::setComment(const QString &comment) {
+    m_comment = comment;
+    m_comment_isSet = true;
+}
+
+bool OAIOrderInvoiceAdd::is_comment_Set() const{
+    return m_comment_isSet;
+}
+
+bool OAIOrderInvoiceAdd::is_comment_Valid() const{
+    return m_comment_isValid;
+}
+
+bool OAIOrderInvoiceAdd::isSendNotifications() const {
+    return m_send_notifications;
+}
+void OAIOrderInvoiceAdd::setSendNotifications(const bool &send_notifications) {
+    m_send_notifications = send_notifications;
+    m_send_notifications_isSet = true;
+}
+
+bool OAIOrderInvoiceAdd::is_send_notifications_Set() const{
+    return m_send_notifications_isSet;
+}
+
+bool OAIOrderInvoiceAdd::is_send_notifications_Valid() const{
+    return m_send_notifications_isValid;
+}
+
+bool OAIOrderInvoiceAdd::isIsOnline() const {
+    return m_is_online;
+}
+void OAIOrderInvoiceAdd::setIsOnline(const bool &is_online) {
+    m_is_online = is_online;
+    m_is_online_isSet = true;
+}
+
+bool OAIOrderInvoiceAdd::is_is_online_Set() const{
+    return m_is_online_isSet;
+}
+
+bool OAIOrderInvoiceAdd::is_is_online_Valid() const{
+    return m_is_online_isValid;
+}
+
+QString OAIOrderInvoiceAdd::getOrderStatus() const {
+    return m_order_status;
+}
+void OAIOrderInvoiceAdd::setOrderStatus(const QString &order_status) {
+    m_order_status = order_status;
+    m_order_status_isSet = true;
+}
+
+bool OAIOrderInvoiceAdd::is_order_status_Set() const{
+    return m_order_status_isSet;
+}
+
+bool OAIOrderInvoiceAdd::is_order_status_Valid() const{
+    return m_order_status_isValid;
+}
+
+QString OAIOrderInvoiceAdd::getShipmentId() const {
+    return m_shipment_id;
+}
+void OAIOrderInvoiceAdd::setShipmentId(const QString &shipment_id) {
+    m_shipment_id = shipment_id;
+    m_shipment_id_isSet = true;
+}
+
+bool OAIOrderInvoiceAdd::is_shipment_id_Set() const{
+    return m_shipment_id_isSet;
+}
+
+bool OAIOrderInvoiceAdd::is_shipment_id_Valid() const{
+    return m_shipment_id_isValid;
 }
 
 QString OAIOrderInvoiceAdd::getNumber() const {
@@ -340,12 +465,37 @@ bool OAIOrderInvoiceAdd::isSet() const {
             break;
         }
 
-        if (m_shipment_id_isSet) {
+        if (m_store_id_isSet) {
             isObjectUpdated = true;
             break;
         }
 
-        if (m_store_id_isSet) {
+        if (m_items.size() > 0) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_comment_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_send_notifications_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_is_online_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_order_status_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_shipment_id_isSet) {
             isObjectUpdated = true;
             break;
         }
@@ -395,7 +545,7 @@ bool OAIOrderInvoiceAdd::isSet() const {
 
 bool OAIOrderInvoiceAdd::isValid() const {
     // only required properties are required for the object to be considered valid
-    return m_number_isValid && true;
+    return true;
 }
 
 } // namespace OpenAPI

@@ -547,6 +547,11 @@ public:
     bool is_responsible_person_ids_Set() const;
     bool is_responsible_person_ids_Valid() const;
 
+    QString getEconomicOperatorId() const;
+    void setEconomicOperatorId(const QString &economic_operator_id);
+    bool is_economic_operator_id_Set() const;
+    bool is_economic_operator_id_Valid() const;
+
     QString getIdempotencyKey() const;
     void setIdempotencyKey(const QString &idempotency_key);
     bool is_idempotency_key_Set() const;
@@ -953,6 +958,10 @@ private:
     QString m_responsible_person_ids;
     bool m_responsible_person_ids_isSet;
     bool m_responsible_person_ids_isValid;
+
+    QString m_economic_operator_id;
+    bool m_economic_operator_id_isSet;
+    bool m_economic_operator_id_isValid;
 
     QString m_idempotency_key;
     bool m_idempotency_key_isSet;

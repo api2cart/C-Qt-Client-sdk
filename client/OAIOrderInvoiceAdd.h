@@ -21,12 +21,15 @@
 
 #include <QJsonObject>
 
+#include "OAIOrderInvoiceAdd_items_inner.h"
+#include <QList>
 #include <QString>
 
 #include "OAIEnum.h"
 #include "OAIObject.h"
 
 namespace OpenAPI {
+class OAIOrderInvoiceAdd_items_inner;
 
 class OAIOrderInvoiceAdd : public OAIObject {
 public:
@@ -44,15 +47,40 @@ public:
     bool is_order_id_Set() const;
     bool is_order_id_Valid() const;
 
-    QString getShipmentId() const;
-    void setShipmentId(const QString &shipment_id);
-    bool is_shipment_id_Set() const;
-    bool is_shipment_id_Valid() const;
-
     QString getStoreId() const;
     void setStoreId(const QString &store_id);
     bool is_store_id_Set() const;
     bool is_store_id_Valid() const;
+
+    QList<OAIOrderInvoiceAdd_items_inner> getItems() const;
+    void setItems(const QList<OAIOrderInvoiceAdd_items_inner> &items);
+    bool is_items_Set() const;
+    bool is_items_Valid() const;
+
+    QString getComment() const;
+    void setComment(const QString &comment);
+    bool is_comment_Set() const;
+    bool is_comment_Valid() const;
+
+    bool isSendNotifications() const;
+    void setSendNotifications(const bool &send_notifications);
+    bool is_send_notifications_Set() const;
+    bool is_send_notifications_Valid() const;
+
+    bool isIsOnline() const;
+    void setIsOnline(const bool &is_online);
+    bool is_is_online_Set() const;
+    bool is_is_online_Valid() const;
+
+    QString getOrderStatus() const;
+    void setOrderStatus(const QString &order_status);
+    bool is_order_status_Set() const;
+    bool is_order_status_Valid() const;
+
+    QString getShipmentId() const;
+    void setShipmentId(const QString &shipment_id);
+    bool is_shipment_id_Set() const;
+    bool is_shipment_id_Valid() const;
 
     QString getNumber() const;
     void setNumber(const QString &number);
@@ -104,13 +132,33 @@ private:
     bool m_order_id_isSet;
     bool m_order_id_isValid;
 
-    QString m_shipment_id;
-    bool m_shipment_id_isSet;
-    bool m_shipment_id_isValid;
-
     QString m_store_id;
     bool m_store_id_isSet;
     bool m_store_id_isValid;
+
+    QList<OAIOrderInvoiceAdd_items_inner> m_items;
+    bool m_items_isSet;
+    bool m_items_isValid;
+
+    QString m_comment;
+    bool m_comment_isSet;
+    bool m_comment_isValid;
+
+    bool m_send_notifications;
+    bool m_send_notifications_isSet;
+    bool m_send_notifications_isValid;
+
+    bool m_is_online;
+    bool m_is_online_isSet;
+    bool m_is_online_isValid;
+
+    QString m_order_status;
+    bool m_order_status_isSet;
+    bool m_order_status_isValid;
+
+    QString m_shipment_id;
+    bool m_shipment_id_isSet;
+    bool m_shipment_id_isValid;
 
     QString m_number;
     bool m_number_isSet;

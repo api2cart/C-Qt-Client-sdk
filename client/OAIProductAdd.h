@@ -655,6 +655,11 @@ public:
     bool is_marketplace_item_properties_Set() const;
     bool is_marketplace_item_properties_Valid() const;
 
+    QString getEconomicOperatorId() const;
+    void setEconomicOperatorId(const QString &economic_operator_id);
+    bool is_economic_operator_id_Set() const;
+    bool is_economic_operator_id_Valid() const;
+
     bool isClearCache() const;
     void setClearCache(const bool &clear_cache);
     bool is_clear_cache_Set() const;
@@ -1183,6 +1188,10 @@ private:
     QString m_marketplace_item_properties;
     bool m_marketplace_item_properties_isSet;
     bool m_marketplace_item_properties_isValid;
+
+    QString m_economic_operator_id;
+    bool m_economic_operator_id_isSet;
+    bool m_economic_operator_id_isValid;
 
     bool m_clear_cache;
     bool m_clear_cache_isSet;

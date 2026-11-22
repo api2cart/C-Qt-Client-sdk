@@ -331,6 +331,9 @@ void OAIProductUpdate::initializeModel() {
     m_responsible_person_ids_isSet = false;
     m_responsible_person_ids_isValid = false;
 
+    m_economic_operator_id_isSet = false;
+    m_economic_operator_id_isValid = false;
+
     m_idempotency_key_isSet = false;
     m_idempotency_key_isValid = false;
 }
@@ -641,6 +644,9 @@ void OAIProductUpdate::fromJsonObject(QJsonObject json) {
     m_responsible_person_ids_isValid = ::OpenAPI::fromJsonValue(m_responsible_person_ids, json[QString("responsible_person_ids")]);
     m_responsible_person_ids_isSet = !json[QString("responsible_person_ids")].isNull() && m_responsible_person_ids_isValid;
 
+    m_economic_operator_id_isValid = ::OpenAPI::fromJsonValue(m_economic_operator_id, json[QString("economic_operator_id")]);
+    m_economic_operator_id_isSet = !json[QString("economic_operator_id")].isNull() && m_economic_operator_id_isValid;
+
     m_idempotency_key_isValid = ::OpenAPI::fromJsonValue(m_idempotency_key, json[QString("idempotency_key")]);
     m_idempotency_key_isSet = !json[QString("idempotency_key")].isNull() && m_idempotency_key_isValid;
 }
@@ -950,6 +956,9 @@ QJsonObject OAIProductUpdate::asJsonObject() const {
     }
     if (m_responsible_person_ids_isSet) {
         obj.insert(QString("responsible_person_ids"), ::OpenAPI::toJsonValue(m_responsible_person_ids));
+    }
+    if (m_economic_operator_id_isSet) {
+        obj.insert(QString("economic_operator_id"), ::OpenAPI::toJsonValue(m_economic_operator_id));
     }
     if (m_idempotency_key_isSet) {
         obj.insert(QString("idempotency_key"), ::OpenAPI::toJsonValue(m_idempotency_key));
@@ -2541,6 +2550,22 @@ bool OAIProductUpdate::is_responsible_person_ids_Valid() const{
     return m_responsible_person_ids_isValid;
 }
 
+QString OAIProductUpdate::getEconomicOperatorId() const {
+    return m_economic_operator_id;
+}
+void OAIProductUpdate::setEconomicOperatorId(const QString &economic_operator_id) {
+    m_economic_operator_id = economic_operator_id;
+    m_economic_operator_id_isSet = true;
+}
+
+bool OAIProductUpdate::is_economic_operator_id_Set() const{
+    return m_economic_operator_id_isSet;
+}
+
+bool OAIProductUpdate::is_economic_operator_id_Valid() const{
+    return m_economic_operator_id_isValid;
+}
+
 QString OAIProductUpdate::getIdempotencyKey() const {
     return m_idempotency_key;
 }
@@ -3051,6 +3076,11 @@ bool OAIProductUpdate::isSet() const {
         }
 
         if (m_responsible_person_ids_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_economic_operator_id_isSet) {
             isObjectUpdated = true;
             break;
         }

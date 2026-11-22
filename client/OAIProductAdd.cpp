@@ -385,6 +385,9 @@ void OAIProductAdd::initializeModel() {
     m_marketplace_item_properties_isSet = false;
     m_marketplace_item_properties_isValid = false;
 
+    m_economic_operator_id_isSet = false;
+    m_economic_operator_id_isValid = false;
+
     m_clear_cache_isSet = false;
     m_clear_cache_isValid = false;
 
@@ -779,6 +782,9 @@ void OAIProductAdd::fromJsonObject(QJsonObject json) {
     m_marketplace_item_properties_isValid = ::OpenAPI::fromJsonValue(m_marketplace_item_properties, json[QString("marketplace_item_properties")]);
     m_marketplace_item_properties_isSet = !json[QString("marketplace_item_properties")].isNull() && m_marketplace_item_properties_isValid;
 
+    m_economic_operator_id_isValid = ::OpenAPI::fromJsonValue(m_economic_operator_id, json[QString("economic_operator_id")]);
+    m_economic_operator_id_isSet = !json[QString("economic_operator_id")].isNull() && m_economic_operator_id_isValid;
+
     m_clear_cache_isValid = ::OpenAPI::fromJsonValue(m_clear_cache, json[QString("clear_cache")]);
     m_clear_cache_isSet = !json[QString("clear_cache")].isNull() && m_clear_cache_isValid;
 
@@ -1172,6 +1178,9 @@ QJsonObject OAIProductAdd::asJsonObject() const {
     }
     if (m_marketplace_item_properties_isSet) {
         obj.insert(QString("marketplace_item_properties"), ::OpenAPI::toJsonValue(m_marketplace_item_properties));
+    }
+    if (m_economic_operator_id_isSet) {
+        obj.insert(QString("economic_operator_id"), ::OpenAPI::toJsonValue(m_economic_operator_id));
     }
     if (m_clear_cache_isSet) {
         obj.insert(QString("clear_cache"), ::OpenAPI::toJsonValue(m_clear_cache));
@@ -3081,6 +3090,22 @@ bool OAIProductAdd::is_marketplace_item_properties_Valid() const{
     return m_marketplace_item_properties_isValid;
 }
 
+QString OAIProductAdd::getEconomicOperatorId() const {
+    return m_economic_operator_id;
+}
+void OAIProductAdd::setEconomicOperatorId(const QString &economic_operator_id) {
+    m_economic_operator_id = economic_operator_id;
+    m_economic_operator_id_isSet = true;
+}
+
+bool OAIProductAdd::is_economic_operator_id_Set() const{
+    return m_economic_operator_id_isSet;
+}
+
+bool OAIProductAdd::is_economic_operator_id_Valid() const{
+    return m_economic_operator_id_isValid;
+}
+
 bool OAIProductAdd::isClearCache() const {
     return m_clear_cache;
 }
@@ -3841,6 +3866,11 @@ bool OAIProductAdd::isSet() const {
         }
 
         if (m_marketplace_item_properties_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_economic_operator_id_isSet) {
             isObjectUpdated = true;
             break;
         }

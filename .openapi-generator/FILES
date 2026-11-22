@@ -448,6 +448,8 @@ client/OAIOrderInfo_200_response.cpp
 client/OAIOrderInfo_200_response.h
 client/OAIOrderInvoiceAdd.cpp
 client/OAIOrderInvoiceAdd.h
+client/OAIOrderInvoiceAdd_items_inner.cpp
+client/OAIOrderInvoiceAdd_items_inner.h
 client/OAIOrderPreestimateShippingList.cpp
 client/OAIOrderPreestimateShippingList.h
 client/OAIOrderPreestimateShippingList_order_item_inner.cpp
