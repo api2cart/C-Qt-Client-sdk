@@ -115,6 +115,9 @@ void OAIProductAdd::initializeModel() {
     m_tier_prices_isSet = false;
     m_tier_prices_isValid = false;
 
+    m_advanced_prices_isSet = false;
+    m_advanced_prices_isValid = false;
+
     m_group_prices_isSet = false;
     m_group_prices_isValid = false;
 
@@ -418,6 +421,18 @@ void OAIProductAdd::initializeModel() {
     m_responsible_person_ids_isSet = false;
     m_responsible_person_ids_isValid = false;
 
+    m_gpsr_manufacturer_type_isSet = false;
+    m_gpsr_manufacturer_type_isValid = false;
+
+    m_gpsr_responsible_person_type_isSet = false;
+    m_gpsr_responsible_person_type_isValid = false;
+
+    m_gpsr_serial_number_isSet = false;
+    m_gpsr_serial_number_isValid = false;
+
+    m_gpsr_safety_warnings_isSet = false;
+    m_gpsr_safety_warnings_isValid = false;
+
     m_idempotency_key_isSet = false;
     m_idempotency_key_isValid = false;
 }
@@ -511,6 +526,9 @@ void OAIProductAdd::fromJsonObject(QJsonObject json) {
 
     m_tier_prices_isValid = ::OpenAPI::fromJsonValue(m_tier_prices, json[QString("tier_prices")]);
     m_tier_prices_isSet = !json[QString("tier_prices")].isNull() && m_tier_prices_isValid;
+
+    m_advanced_prices_isValid = ::OpenAPI::fromJsonValue(m_advanced_prices, json[QString("advanced_prices")]);
+    m_advanced_prices_isSet = !json[QString("advanced_prices")].isNull() && m_advanced_prices_isValid;
 
     m_group_prices_isValid = ::OpenAPI::fromJsonValue(m_group_prices, json[QString("group_prices")]);
     m_group_prices_isSet = !json[QString("group_prices")].isNull() && m_group_prices_isValid;
@@ -815,6 +833,18 @@ void OAIProductAdd::fromJsonObject(QJsonObject json) {
     m_responsible_person_ids_isValid = ::OpenAPI::fromJsonValue(m_responsible_person_ids, json[QString("responsible_person_ids")]);
     m_responsible_person_ids_isSet = !json[QString("responsible_person_ids")].isNull() && m_responsible_person_ids_isValid;
 
+    m_gpsr_manufacturer_type_isValid = ::OpenAPI::fromJsonValue(m_gpsr_manufacturer_type, json[QString("gpsr_manufacturer_type")]);
+    m_gpsr_manufacturer_type_isSet = !json[QString("gpsr_manufacturer_type")].isNull() && m_gpsr_manufacturer_type_isValid;
+
+    m_gpsr_responsible_person_type_isValid = ::OpenAPI::fromJsonValue(m_gpsr_responsible_person_type, json[QString("gpsr_responsible_person_type")]);
+    m_gpsr_responsible_person_type_isSet = !json[QString("gpsr_responsible_person_type")].isNull() && m_gpsr_responsible_person_type_isValid;
+
+    m_gpsr_serial_number_isValid = ::OpenAPI::fromJsonValue(m_gpsr_serial_number, json[QString("gpsr_serial_number")]);
+    m_gpsr_serial_number_isSet = !json[QString("gpsr_serial_number")].isNull() && m_gpsr_serial_number_isValid;
+
+    m_gpsr_safety_warnings_isValid = ::OpenAPI::fromJsonValue(m_gpsr_safety_warnings, json[QString("gpsr_safety_warnings")]);
+    m_gpsr_safety_warnings_isSet = !json[QString("gpsr_safety_warnings")].isNull() && m_gpsr_safety_warnings_isValid;
+
     m_idempotency_key_isValid = ::OpenAPI::fromJsonValue(m_idempotency_key, json[QString("idempotency_key")]);
     m_idempotency_key_isSet = !json[QString("idempotency_key")].isNull() && m_idempotency_key_isValid;
 }
@@ -908,6 +938,9 @@ QJsonObject OAIProductAdd::asJsonObject() const {
     }
     if (m_tier_prices.size() > 0) {
         obj.insert(QString("tier_prices"), ::OpenAPI::toJsonValue(m_tier_prices));
+    }
+    if (m_advanced_prices.size() > 0) {
+        obj.insert(QString("advanced_prices"), ::OpenAPI::toJsonValue(m_advanced_prices));
     }
     if (m_group_prices.size() > 0) {
         obj.insert(QString("group_prices"), ::OpenAPI::toJsonValue(m_group_prices));
@@ -1211,6 +1244,18 @@ QJsonObject OAIProductAdd::asJsonObject() const {
     }
     if (m_responsible_person_ids_isSet) {
         obj.insert(QString("responsible_person_ids"), ::OpenAPI::toJsonValue(m_responsible_person_ids));
+    }
+    if (m_gpsr_manufacturer_type_isSet) {
+        obj.insert(QString("gpsr_manufacturer_type"), ::OpenAPI::toJsonValue(m_gpsr_manufacturer_type));
+    }
+    if (m_gpsr_responsible_person_type_isSet) {
+        obj.insert(QString("gpsr_responsible_person_type"), ::OpenAPI::toJsonValue(m_gpsr_responsible_person_type));
+    }
+    if (m_gpsr_serial_number_isSet) {
+        obj.insert(QString("gpsr_serial_number"), ::OpenAPI::toJsonValue(m_gpsr_serial_number));
+    }
+    if (m_gpsr_safety_warnings_isSet) {
+        obj.insert(QString("gpsr_safety_warnings"), ::OpenAPI::toJsonValue(m_gpsr_safety_warnings));
     }
     if (m_idempotency_key_isSet) {
         obj.insert(QString("idempotency_key"), ::OpenAPI::toJsonValue(m_idempotency_key));
@@ -1648,6 +1693,22 @@ bool OAIProductAdd::is_tier_prices_Set() const{
 
 bool OAIProductAdd::is_tier_prices_Valid() const{
     return m_tier_prices_isValid;
+}
+
+QList<OAIProductAdd_advanced_prices_inner> OAIProductAdd::getAdvancedPrices() const {
+    return m_advanced_prices;
+}
+void OAIProductAdd::setAdvancedPrices(const QList<OAIProductAdd_advanced_prices_inner> &advanced_prices) {
+    m_advanced_prices = advanced_prices;
+    m_advanced_prices_isSet = true;
+}
+
+bool OAIProductAdd::is_advanced_prices_Set() const{
+    return m_advanced_prices_isSet;
+}
+
+bool OAIProductAdd::is_advanced_prices_Valid() const{
+    return m_advanced_prices_isValid;
 }
 
 QList<OAIProductAdd_group_prices_inner> OAIProductAdd::getGroupPrices() const {
@@ -3266,6 +3327,70 @@ bool OAIProductAdd::is_responsible_person_ids_Valid() const{
     return m_responsible_person_ids_isValid;
 }
 
+QString OAIProductAdd::getGpsrManufacturerType() const {
+    return m_gpsr_manufacturer_type;
+}
+void OAIProductAdd::setGpsrManufacturerType(const QString &gpsr_manufacturer_type) {
+    m_gpsr_manufacturer_type = gpsr_manufacturer_type;
+    m_gpsr_manufacturer_type_isSet = true;
+}
+
+bool OAIProductAdd::is_gpsr_manufacturer_type_Set() const{
+    return m_gpsr_manufacturer_type_isSet;
+}
+
+bool OAIProductAdd::is_gpsr_manufacturer_type_Valid() const{
+    return m_gpsr_manufacturer_type_isValid;
+}
+
+QString OAIProductAdd::getGpsrResponsiblePersonType() const {
+    return m_gpsr_responsible_person_type;
+}
+void OAIProductAdd::setGpsrResponsiblePersonType(const QString &gpsr_responsible_person_type) {
+    m_gpsr_responsible_person_type = gpsr_responsible_person_type;
+    m_gpsr_responsible_person_type_isSet = true;
+}
+
+bool OAIProductAdd::is_gpsr_responsible_person_type_Set() const{
+    return m_gpsr_responsible_person_type_isSet;
+}
+
+bool OAIProductAdd::is_gpsr_responsible_person_type_Valid() const{
+    return m_gpsr_responsible_person_type_isValid;
+}
+
+QString OAIProductAdd::getGpsrSerialNumber() const {
+    return m_gpsr_serial_number;
+}
+void OAIProductAdd::setGpsrSerialNumber(const QString &gpsr_serial_number) {
+    m_gpsr_serial_number = gpsr_serial_number;
+    m_gpsr_serial_number_isSet = true;
+}
+
+bool OAIProductAdd::is_gpsr_serial_number_Set() const{
+    return m_gpsr_serial_number_isSet;
+}
+
+bool OAIProductAdd::is_gpsr_serial_number_Valid() const{
+    return m_gpsr_serial_number_isValid;
+}
+
+QString OAIProductAdd::getGpsrSafetyWarnings() const {
+    return m_gpsr_safety_warnings;
+}
+void OAIProductAdd::setGpsrSafetyWarnings(const QString &gpsr_safety_warnings) {
+    m_gpsr_safety_warnings = gpsr_safety_warnings;
+    m_gpsr_safety_warnings_isSet = true;
+}
+
+bool OAIProductAdd::is_gpsr_safety_warnings_Set() const{
+    return m_gpsr_safety_warnings_isSet;
+}
+
+bool OAIProductAdd::is_gpsr_safety_warnings_Valid() const{
+    return m_gpsr_safety_warnings_isValid;
+}
+
 QString OAIProductAdd::getIdempotencyKey() const {
     return m_idempotency_key;
 }
@@ -3416,6 +3541,11 @@ bool OAIProductAdd::isSet() const {
         }
 
         if (m_tier_prices.size() > 0) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_advanced_prices.size() > 0) {
             isObjectUpdated = true;
             break;
         }
@@ -3921,6 +4051,26 @@ bool OAIProductAdd::isSet() const {
         }
 
         if (m_responsible_person_ids_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_gpsr_manufacturer_type_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_gpsr_responsible_person_type_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_gpsr_serial_number_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_gpsr_safety_warnings_isSet) {
             isObjectUpdated = true;
             break;
         }

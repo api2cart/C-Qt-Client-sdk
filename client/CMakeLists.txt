@@ -289,6 +289,7 @@ add_library(${PROJECT_NAME}
   OAIProductAddBatch_payload_inner_sales_tax.h
   OAIProductAdd_200_response.h
   OAIProductAdd_200_response_result.h
+  OAIProductAdd_advanced_prices_inner.h
   OAIProductAdd_best_offer.h
   OAIProductAdd_certifications_inner.h
   OAIProductAdd_certifications_inner_files_inner.h
@@ -776,6 +777,7 @@ add_library(${PROJECT_NAME}
   OAIProductAddBatch_payload_inner_sales_tax.cpp
   OAIProductAdd_200_response.cpp
   OAIProductAdd_200_response_result.cpp
+  OAIProductAdd_advanced_prices_inner.cpp
   OAIProductAdd_best_offer.cpp
   OAIProductAdd_certifications_inner.cpp
   OAIProductAdd_certifications_inner_files_inner.cpp

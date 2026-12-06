@@ -100,6 +100,9 @@ void OAIProductVariantAdd::initializeModel() {
     m_tier_prices_isSet = false;
     m_tier_prices_isValid = false;
 
+    m_advanced_prices_isSet = false;
+    m_advanced_prices_isValid = false;
+
     m_measure_unit_isSet = false;
     m_measure_unit_isValid = false;
 
@@ -123,6 +126,12 @@ void OAIProductVariantAdd::initializeModel() {
 
     m_manage_stock_isSet = false;
     m_manage_stock_isValid = false;
+
+    m_min_order_quantity_isSet = false;
+    m_min_order_quantity_isValid = false;
+
+    m_max_order_quantity_isSet = false;
+    m_max_order_quantity_isValid = false;
 
     m_low_stock_threshold_isSet = false;
     m_low_stock_threshold_isValid = false;
@@ -290,6 +299,9 @@ void OAIProductVariantAdd::fromJsonObject(QJsonObject json) {
     m_tier_prices_isValid = ::OpenAPI::fromJsonValue(m_tier_prices, json[QString("tier_prices")]);
     m_tier_prices_isSet = !json[QString("tier_prices")].isNull() && m_tier_prices_isValid;
 
+    m_advanced_prices_isValid = ::OpenAPI::fromJsonValue(m_advanced_prices, json[QString("advanced_prices")]);
+    m_advanced_prices_isSet = !json[QString("advanced_prices")].isNull() && m_advanced_prices_isValid;
+
     m_measure_unit_isValid = ::OpenAPI::fromJsonValue(m_measure_unit, json[QString("measure_unit")]);
     m_measure_unit_isSet = !json[QString("measure_unit")].isNull() && m_measure_unit_isValid;
 
@@ -313,6 +325,12 @@ void OAIProductVariantAdd::fromJsonObject(QJsonObject json) {
 
     m_manage_stock_isValid = ::OpenAPI::fromJsonValue(m_manage_stock, json[QString("manage_stock")]);
     m_manage_stock_isSet = !json[QString("manage_stock")].isNull() && m_manage_stock_isValid;
+
+    m_min_order_quantity_isValid = ::OpenAPI::fromJsonValue(m_min_order_quantity, json[QString("min_order_quantity")]);
+    m_min_order_quantity_isSet = !json[QString("min_order_quantity")].isNull() && m_min_order_quantity_isValid;
+
+    m_max_order_quantity_isValid = ::OpenAPI::fromJsonValue(m_max_order_quantity, json[QString("max_order_quantity")]);
+    m_max_order_quantity_isSet = !json[QString("max_order_quantity")].isNull() && m_max_order_quantity_isValid;
 
     m_low_stock_threshold_isValid = ::OpenAPI::fromJsonValue(m_low_stock_threshold, json[QString("low_stock_threshold")]);
     m_low_stock_threshold_isSet = !json[QString("low_stock_threshold")].isNull() && m_low_stock_threshold_isValid;
@@ -480,6 +498,9 @@ QJsonObject OAIProductVariantAdd::asJsonObject() const {
     if (m_tier_prices.size() > 0) {
         obj.insert(QString("tier_prices"), ::OpenAPI::toJsonValue(m_tier_prices));
     }
+    if (m_advanced_prices.size() > 0) {
+        obj.insert(QString("advanced_prices"), ::OpenAPI::toJsonValue(m_advanced_prices));
+    }
     if (m_measure_unit_isSet) {
         obj.insert(QString("measure_unit"), ::OpenAPI::toJsonValue(m_measure_unit));
     }
@@ -503,6 +524,12 @@ QJsonObject OAIProductVariantAdd::asJsonObject() const {
     }
     if (m_manage_stock_isSet) {
         obj.insert(QString("manage_stock"), ::OpenAPI::toJsonValue(m_manage_stock));
+    }
+    if (m_min_order_quantity_isSet) {
+        obj.insert(QString("min_order_quantity"), ::OpenAPI::toJsonValue(m_min_order_quantity));
+    }
+    if (m_max_order_quantity_isSet) {
+        obj.insert(QString("max_order_quantity"), ::OpenAPI::toJsonValue(m_max_order_quantity));
     }
     if (m_low_stock_threshold_isSet) {
         obj.insert(QString("low_stock_threshold"), ::OpenAPI::toJsonValue(m_low_stock_threshold));
@@ -949,6 +976,22 @@ bool OAIProductVariantAdd::is_tier_prices_Valid() const{
     return m_tier_prices_isValid;
 }
 
+QList<OAIProductAdd_advanced_prices_inner> OAIProductVariantAdd::getAdvancedPrices() const {
+    return m_advanced_prices;
+}
+void OAIProductVariantAdd::setAdvancedPrices(const QList<OAIProductAdd_advanced_prices_inner> &advanced_prices) {
+    m_advanced_prices = advanced_prices;
+    m_advanced_prices_isSet = true;
+}
+
+bool OAIProductVariantAdd::is_advanced_prices_Set() const{
+    return m_advanced_prices_isSet;
+}
+
+bool OAIProductVariantAdd::is_advanced_prices_Valid() const{
+    return m_advanced_prices_isValid;
+}
+
 QString OAIProductVariantAdd::getMeasureUnit() const {
     return m_measure_unit;
 }
@@ -1075,6 +1118,38 @@ bool OAIProductVariantAdd::is_manage_stock_Set() const{
 
 bool OAIProductVariantAdd::is_manage_stock_Valid() const{
     return m_manage_stock_isValid;
+}
+
+double OAIProductVariantAdd::getMinOrderQuantity() const {
+    return m_min_order_quantity;
+}
+void OAIProductVariantAdd::setMinOrderQuantity(const double &min_order_quantity) {
+    m_min_order_quantity = min_order_quantity;
+    m_min_order_quantity_isSet = true;
+}
+
+bool OAIProductVariantAdd::is_min_order_quantity_Set() const{
+    return m_min_order_quantity_isSet;
+}
+
+bool OAIProductVariantAdd::is_min_order_quantity_Valid() const{
+    return m_min_order_quantity_isValid;
+}
+
+double OAIProductVariantAdd::getMaxOrderQuantity() const {
+    return m_max_order_quantity;
+}
+void OAIProductVariantAdd::setMaxOrderQuantity(const double &max_order_quantity) {
+    m_max_order_quantity = max_order_quantity;
+    m_max_order_quantity_isSet = true;
+}
+
+bool OAIProductVariantAdd::is_max_order_quantity_Set() const{
+    return m_max_order_quantity_isSet;
+}
+
+bool OAIProductVariantAdd::is_max_order_quantity_Valid() const{
+    return m_max_order_quantity_isValid;
 }
 
 double OAIProductVariantAdd::getLowStockThreshold() const {
@@ -1670,6 +1745,11 @@ bool OAIProductVariantAdd::isSet() const {
             break;
         }
 
+        if (m_advanced_prices.size() > 0) {
+            isObjectUpdated = true;
+            break;
+        }
+
         if (m_measure_unit_isSet) {
             isObjectUpdated = true;
             break;
@@ -1706,6 +1786,16 @@ bool OAIProductVariantAdd::isSet() const {
         }
 
         if (m_manage_stock_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_min_order_quantity_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_max_order_quantity_isSet) {
             isObjectUpdated = true;
             break;
         }

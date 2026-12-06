@@ -21,6 +21,7 @@
 
 #include <QJsonObject>
 
+#include "OAIProductAdd_advanced_prices_inner.h"
 #include "OAIProductAdd_tier_prices_inner.h"
 #include "OAIProductVariantAdd_attributes_inner.h"
 #include <QList>
@@ -32,6 +33,7 @@
 namespace OpenAPI {
 class OAIProductVariantAdd_attributes_inner;
 class OAIProductAdd_tier_prices_inner;
+class OAIProductAdd_advanced_prices_inner;
 
 class OAIProductVariantAdd : public OAIObject {
 public:
@@ -154,6 +156,11 @@ public:
     bool is_tier_prices_Set() const;
     bool is_tier_prices_Valid() const;
 
+    QList<OAIProductAdd_advanced_prices_inner> getAdvancedPrices() const;
+    void setAdvancedPrices(const QList<OAIProductAdd_advanced_prices_inner> &advanced_prices);
+    bool is_advanced_prices_Set() const;
+    bool is_advanced_prices_Valid() const;
+
     QString getMeasureUnit() const;
     void setMeasureUnit(const QString &measure_unit);
     bool is_measure_unit_Set() const;
@@ -193,6 +200,16 @@ public:
     void setManageStock(const bool &manage_stock);
     bool is_manage_stock_Set() const;
     bool is_manage_stock_Valid() const;
+
+    double getMinOrderQuantity() const;
+    void setMinOrderQuantity(const double &min_order_quantity);
+    bool is_min_order_quantity_Set() const;
+    bool is_min_order_quantity_Valid() const;
+
+    double getMaxOrderQuantity() const;
+    void setMaxOrderQuantity(const double &max_order_quantity);
+    bool is_max_order_quantity_Set() const;
+    bool is_max_order_quantity_Valid() const;
 
     double getLowStockThreshold() const;
     void setLowStockThreshold(const double &low_stock_threshold);
@@ -438,6 +455,10 @@ private:
     bool m_tier_prices_isSet;
     bool m_tier_prices_isValid;
 
+    QList<OAIProductAdd_advanced_prices_inner> m_advanced_prices;
+    bool m_advanced_prices_isSet;
+    bool m_advanced_prices_isValid;
+
     QString m_measure_unit;
     bool m_measure_unit_isSet;
     bool m_measure_unit_isValid;
@@ -469,6 +490,14 @@ private:
     bool m_manage_stock;
     bool m_manage_stock_isSet;
     bool m_manage_stock_isValid;
+
+    double m_min_order_quantity;
+    bool m_min_order_quantity_isSet;
+    bool m_min_order_quantity_isValid;
+
+    double m_max_order_quantity;
+    bool m_max_order_quantity_isSet;
+    bool m_max_order_quantity_isValid;
 
     double m_low_stock_threshold;
     bool m_low_stock_threshold_isSet;

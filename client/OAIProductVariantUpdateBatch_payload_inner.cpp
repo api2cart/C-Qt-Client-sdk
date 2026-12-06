@@ -79,6 +79,9 @@ void OAIProductVariantUpdateBatch_payload_inner::initializeModel() {
     m_retail_price_isSet = false;
     m_retail_price_isValid = false;
 
+    m_old_price_isSet = false;
+    m_old_price_isValid = false;
+
     m_advanced_prices_isSet = false;
     m_advanced_prices_isValid = false;
 
@@ -233,6 +236,9 @@ void OAIProductVariantUpdateBatch_payload_inner::fromJsonObject(QJsonObject json
     m_retail_price_isValid = ::OpenAPI::fromJsonValue(m_retail_price, json[QString("retail_price")]);
     m_retail_price_isSet = !json[QString("retail_price")].isNull() && m_retail_price_isValid;
 
+    m_old_price_isValid = ::OpenAPI::fromJsonValue(m_old_price, json[QString("old_price")]);
+    m_old_price_isSet = !json[QString("old_price")].isNull() && m_old_price_isValid;
+
     m_advanced_prices_isValid = ::OpenAPI::fromJsonValue(m_advanced_prices, json[QString("advanced_prices")]);
     m_advanced_prices_isSet = !json[QString("advanced_prices")].isNull() && m_advanced_prices_isValid;
 
@@ -386,6 +392,9 @@ QJsonObject OAIProductVariantUpdateBatch_payload_inner::asJsonObject() const {
     }
     if (m_retail_price_isSet) {
         obj.insert(QString("retail_price"), ::OpenAPI::toJsonValue(m_retail_price));
+    }
+    if (m_old_price_isSet) {
+        obj.insert(QString("old_price"), ::OpenAPI::toJsonValue(m_old_price));
     }
     if (m_advanced_prices.size() > 0) {
         obj.insert(QString("advanced_prices"), ::OpenAPI::toJsonValue(m_advanced_prices));
@@ -727,6 +736,22 @@ bool OAIProductVariantUpdateBatch_payload_inner::is_retail_price_Set() const{
 
 bool OAIProductVariantUpdateBatch_payload_inner::is_retail_price_Valid() const{
     return m_retail_price_isValid;
+}
+
+double OAIProductVariantUpdateBatch_payload_inner::getOldPrice() const {
+    return m_old_price;
+}
+void OAIProductVariantUpdateBatch_payload_inner::setOldPrice(const double &old_price) {
+    m_old_price = old_price;
+    m_old_price_isSet = true;
+}
+
+bool OAIProductVariantUpdateBatch_payload_inner::is_old_price_Set() const{
+    return m_old_price_isSet;
+}
+
+bool OAIProductVariantUpdateBatch_payload_inner::is_old_price_Valid() const{
+    return m_old_price_isValid;
 }
 
 QList<OAIProductUpdateBatch_payload_inner_advanced_prices_inner> OAIProductVariantUpdateBatch_payload_inner::getAdvancedPrices() const {
@@ -1331,6 +1356,11 @@ bool OAIProductVariantUpdateBatch_payload_inner::isSet() const {
         }
 
         if (m_retail_price_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_old_price_isSet) {
             isObjectUpdated = true;
             break;
         }

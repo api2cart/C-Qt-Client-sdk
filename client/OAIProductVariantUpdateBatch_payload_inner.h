@@ -119,6 +119,11 @@ public:
     bool is_retail_price_Set() const;
     bool is_retail_price_Valid() const;
 
+    double getOldPrice() const;
+    void setOldPrice(const double &old_price);
+    bool is_old_price_Set() const;
+    bool is_old_price_Valid() const;
+
     QList<OAIProductUpdateBatch_payload_inner_advanced_prices_inner> getAdvancedPrices() const;
     void setAdvancedPrices(const QList<OAIProductUpdateBatch_payload_inner_advanced_prices_inner> &advanced_prices);
     bool is_advanced_prices_Set() const;
@@ -349,6 +354,10 @@ private:
     double m_retail_price;
     bool m_retail_price_isSet;
     bool m_retail_price_isValid;
+
+    double m_old_price;
+    bool m_old_price_isSet;
+    bool m_old_price_isValid;
 
     QList<OAIProductUpdateBatch_payload_inner_advanced_prices_inner> m_advanced_prices;
     bool m_advanced_prices_isSet;

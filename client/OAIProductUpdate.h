@@ -21,6 +21,7 @@
 
 #include <QJsonObject>
 
+#include "OAIProductAdd_advanced_prices_inner.h"
 #include "OAIProductAdd_manufacturer_info.h"
 #include "OAIProductAdd_package_details.h"
 #include "OAIProductAdd_personalization_details.h"
@@ -35,6 +36,7 @@
 
 namespace OpenAPI {
 class OAIProductAdd_tier_prices_inner;
+class OAIProductAdd_advanced_prices_inner;
 class OAIProductAdd_package_details;
 class OAIProductAdd_manufacturer_info;
 class OAIProductAdd_specifics_inner;
@@ -131,6 +133,11 @@ public:
     void setTierPrices(const QList<OAIProductAdd_tier_prices_inner> &tier_prices);
     bool is_tier_prices_Set() const;
     bool is_tier_prices_Valid() const;
+
+    QList<OAIProductAdd_advanced_prices_inner> getAdvancedPrices() const;
+    void setAdvancedPrices(const QList<OAIProductAdd_advanced_prices_inner> &advanced_prices);
+    bool is_advanced_prices_Set() const;
+    bool is_advanced_prices_Valid() const;
 
     double getReservePrice() const;
     void setReservePrice(const double &reserve_price);
@@ -552,6 +559,26 @@ public:
     bool is_economic_operator_id_Set() const;
     bool is_economic_operator_id_Valid() const;
 
+    QString getGpsrManufacturerType() const;
+    void setGpsrManufacturerType(const QString &gpsr_manufacturer_type);
+    bool is_gpsr_manufacturer_type_Set() const;
+    bool is_gpsr_manufacturer_type_Valid() const;
+
+    QString getGpsrResponsiblePersonType() const;
+    void setGpsrResponsiblePersonType(const QString &gpsr_responsible_person_type);
+    bool is_gpsr_responsible_person_type_Set() const;
+    bool is_gpsr_responsible_person_type_Valid() const;
+
+    QString getGpsrSerialNumber() const;
+    void setGpsrSerialNumber(const QString &gpsr_serial_number);
+    bool is_gpsr_serial_number_Set() const;
+    bool is_gpsr_serial_number_Valid() const;
+
+    QString getGpsrSafetyWarnings() const;
+    void setGpsrSafetyWarnings(const QString &gpsr_safety_warnings);
+    bool is_gpsr_safety_warnings_Set() const;
+    bool is_gpsr_safety_warnings_Valid() const;
+
     QString getIdempotencyKey() const;
     void setIdempotencyKey(const QString &idempotency_key);
     bool is_idempotency_key_Set() const;
@@ -626,6 +653,10 @@ private:
     QList<OAIProductAdd_tier_prices_inner> m_tier_prices;
     bool m_tier_prices_isSet;
     bool m_tier_prices_isValid;
+
+    QList<OAIProductAdd_advanced_prices_inner> m_advanced_prices;
+    bool m_advanced_prices_isSet;
+    bool m_advanced_prices_isValid;
 
     double m_reserve_price;
     bool m_reserve_price_isSet;
@@ -962,6 +993,22 @@ private:
     QString m_economic_operator_id;
     bool m_economic_operator_id_isSet;
     bool m_economic_operator_id_isValid;
+
+    QString m_gpsr_manufacturer_type;
+    bool m_gpsr_manufacturer_type_isSet;
+    bool m_gpsr_manufacturer_type_isValid;
+
+    QString m_gpsr_responsible_person_type;
+    bool m_gpsr_responsible_person_type_isSet;
+    bool m_gpsr_responsible_person_type_isValid;
+
+    QString m_gpsr_serial_number;
+    bool m_gpsr_serial_number_isSet;
+    bool m_gpsr_serial_number_isValid;
+
+    QString m_gpsr_safety_warnings;
+    bool m_gpsr_safety_warnings_isSet;
+    bool m_gpsr_safety_warnings_isValid;
 
     QString m_idempotency_key;
     bool m_idempotency_key_isSet;

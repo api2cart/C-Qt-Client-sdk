@@ -145,6 +145,9 @@ void OAIProductVariantUpdate::initializeModel() {
     m_sprice_expire_isSet = false;
     m_sprice_expire_isValid = false;
 
+    m_advanced_prices_isSet = false;
+    m_advanced_prices_isValid = false;
+
     m_measure_unit_isSet = false;
     m_measure_unit_isValid = false;
 
@@ -335,6 +338,9 @@ void OAIProductVariantUpdate::fromJsonObject(QJsonObject json) {
     m_sprice_expire_isValid = ::OpenAPI::fromJsonValue(m_sprice_expire, json[QString("sprice_expire")]);
     m_sprice_expire_isSet = !json[QString("sprice_expire")].isNull() && m_sprice_expire_isValid;
 
+    m_advanced_prices_isValid = ::OpenAPI::fromJsonValue(m_advanced_prices, json[QString("advanced_prices")]);
+    m_advanced_prices_isSet = !json[QString("advanced_prices")].isNull() && m_advanced_prices_isValid;
+
     m_measure_unit_isValid = ::OpenAPI::fromJsonValue(m_measure_unit, json[QString("measure_unit")]);
     m_measure_unit_isSet = !json[QString("measure_unit")].isNull() && m_measure_unit_isValid;
 
@@ -524,6 +530,9 @@ QJsonObject OAIProductVariantUpdate::asJsonObject() const {
     }
     if (m_sprice_expire_isSet) {
         obj.insert(QString("sprice_expire"), ::OpenAPI::toJsonValue(m_sprice_expire));
+    }
+    if (m_advanced_prices.size() > 0) {
+        obj.insert(QString("advanced_prices"), ::OpenAPI::toJsonValue(m_advanced_prices));
     }
     if (m_measure_unit_isSet) {
         obj.insert(QString("measure_unit"), ::OpenAPI::toJsonValue(m_measure_unit));
@@ -1189,6 +1198,22 @@ bool OAIProductVariantUpdate::is_sprice_expire_Valid() const{
     return m_sprice_expire_isValid;
 }
 
+QList<OAIProductAdd_advanced_prices_inner> OAIProductVariantUpdate::getAdvancedPrices() const {
+    return m_advanced_prices;
+}
+void OAIProductVariantUpdate::setAdvancedPrices(const QList<OAIProductAdd_advanced_prices_inner> &advanced_prices) {
+    m_advanced_prices = advanced_prices;
+    m_advanced_prices_isSet = true;
+}
+
+bool OAIProductVariantUpdate::is_advanced_prices_Set() const{
+    return m_advanced_prices_isSet;
+}
+
+bool OAIProductVariantUpdate::is_advanced_prices_Valid() const{
+    return m_advanced_prices_isValid;
+}
+
 QString OAIProductVariantUpdate::getMeasureUnit() const {
     return m_measure_unit;
 }
@@ -1741,6 +1766,11 @@ bool OAIProductVariantUpdate::isSet() const {
         }
 
         if (m_sprice_expire_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_advanced_prices.size() > 0) {
             isObjectUpdated = true;
             break;
         }

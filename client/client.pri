@@ -280,6 +280,7 @@ HEADERS += \
     $${PWD}/OAIProductAddBatch_payload_inner_sales_tax.h \
     $${PWD}/OAIProductAdd_200_response.h \
     $${PWD}/OAIProductAdd_200_response_result.h \
+    $${PWD}/OAIProductAdd_advanced_prices_inner.h \
     $${PWD}/OAIProductAdd_best_offer.h \
     $${PWD}/OAIProductAdd_certifications_inner.h \
     $${PWD}/OAIProductAdd_certifications_inner_files_inner.h \
@@ -772,6 +773,7 @@ SOURCES += \
     $${PWD}/OAIProductAddBatch_payload_inner_sales_tax.cpp \
     $${PWD}/OAIProductAdd_200_response.cpp \
     $${PWD}/OAIProductAdd_200_response_result.cpp \
+    $${PWD}/OAIProductAdd_advanced_prices_inner.cpp \
     $${PWD}/OAIProductAdd_best_offer.cpp \
     $${PWD}/OAIProductAdd_certifications_inner.cpp \
     $${PWD}/OAIProductAdd_certifications_inner_files_inner.cpp \

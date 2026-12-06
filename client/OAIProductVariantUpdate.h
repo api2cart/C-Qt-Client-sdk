@@ -21,6 +21,7 @@
 
 #include <QJsonObject>
 
+#include "OAIProductAdd_advanced_prices_inner.h"
 #include "OAIProductVariantUpdate_options_inner.h"
 #include <QList>
 #include <QString>
@@ -30,6 +31,7 @@
 
 namespace OpenAPI {
 class OAIProductVariantUpdate_options_inner;
+class OAIProductAdd_advanced_prices_inner;
 
 class OAIProductVariantUpdate : public OAIObject {
 public:
@@ -226,6 +228,11 @@ public:
     void setSpriceExpire(const QString &sprice_expire);
     bool is_sprice_expire_Set() const;
     bool is_sprice_expire_Valid() const;
+
+    QList<OAIProductAdd_advanced_prices_inner> getAdvancedPrices() const;
+    void setAdvancedPrices(const QList<OAIProductAdd_advanced_prices_inner> &advanced_prices);
+    bool is_advanced_prices_Set() const;
+    bool is_advanced_prices_Valid() const;
 
     QString getMeasureUnit() const;
     void setMeasureUnit(const QString &measure_unit);
@@ -495,6 +502,10 @@ private:
     QString m_sprice_expire;
     bool m_sprice_expire_isSet;
     bool m_sprice_expire_isValid;
+
+    QList<OAIProductAdd_advanced_prices_inner> m_advanced_prices;
+    bool m_advanced_prices_isSet;
+    bool m_advanced_prices_isValid;
 
     QString m_measure_unit;
     bool m_measure_unit_isSet;

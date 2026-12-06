@@ -590,6 +590,8 @@ client/OAIProductAdd_200_response.cpp
 client/OAIProductAdd_200_response.h
 client/OAIProductAdd_200_response_result.cpp
 client/OAIProductAdd_200_response_result.h
+client/OAIProductAdd_advanced_prices_inner.cpp
+client/OAIProductAdd_advanced_prices_inner.h
 client/OAIProductAdd_best_offer.cpp
 client/OAIProductAdd_best_offer.h
 client/OAIProductAdd_certifications_inner.cpp
