@@ -179,6 +179,16 @@ public:
     bool is_manage_stock_Set() const;
     bool is_manage_stock_Valid() const;
 
+    qint32 getMinOrderQuantity() const;
+    void setMinOrderQuantity(const qint32 &min_order_quantity);
+    bool is_min_order_quantity_Set() const;
+    bool is_min_order_quantity_Valid() const;
+
+    qint32 getMaxOrderQuantity() const;
+    void setMaxOrderQuantity(const qint32 &max_order_quantity);
+    bool is_max_order_quantity_Set() const;
+    bool is_max_order_quantity_Valid() const;
+
     QString getProductType() const;
     void setProductType(const QString &product_type);
     bool is_product_type_Set() const;
@@ -528,6 +538,14 @@ private:
     bool m_manage_stock;
     bool m_manage_stock_isSet;
     bool m_manage_stock_isValid;
+
+    qint32 m_min_order_quantity;
+    bool m_min_order_quantity_isSet;
+    bool m_min_order_quantity_isValid;
+
+    qint32 m_max_order_quantity;
+    bool m_max_order_quantity_isSet;
+    bool m_max_order_quantity_isValid;
 
     QString m_product_type;
     bool m_product_type_isSet;

@@ -29,7 +29,6 @@
 #include "OAIProductAdd_logistic_info_inner.h"
 #include "OAIProductAdd_manufacturer_info.h"
 #include "OAIProductAdd_package_details.h"
-#include "OAIProductAdd_personalization_details.h"
 #include "OAIProductAdd_personalization_questions_inner.h"
 #include "OAIProductAdd_sales_tax.h"
 #include "OAIProductAdd_seller_profiles.h"
@@ -58,7 +57,6 @@ class OAIProductAdd_package_details;
 class OAIProductAdd_logistic_info_inner;
 class OAIProductAdd_seller_profiles;
 class OAIProductAdd_best_offer;
-class OAIProductAdd_personalization_details;
 class OAIProductAdd_personalization_questions_inner;
 
 class OAIProductAdd : public OAIObject {
@@ -697,11 +695,6 @@ public:
     bool is_return_policy_id_Set() const;
     bool is_return_policy_id_Valid() const;
 
-    OAIProductAdd_personalization_details getPersonalizationDetails() const;
-    void setPersonalizationDetails(const OAIProductAdd_personalization_details &personalization_details);
-    bool is_personalization_details_Set() const;
-    bool is_personalization_details_Valid() const;
-
     QList<OAIProductAdd_personalization_questions_inner> getPersonalizationQuestions() const;
     void setPersonalizationQuestions(const QList<OAIProductAdd_personalization_questions_inner> &personalization_questions);
     bool is_personalization_questions_Set() const;
@@ -1247,10 +1240,6 @@ private:
     qint32 m_return_policy_id;
     bool m_return_policy_id_isSet;
     bool m_return_policy_id_isValid;
-
-    OAIProductAdd_personalization_details m_personalization_details;
-    bool m_personalization_details_isSet;
-    bool m_personalization_details_isValid;
 
     QList<OAIProductAdd_personalization_questions_inner> m_personalization_questions;
     bool m_personalization_questions_isSet;

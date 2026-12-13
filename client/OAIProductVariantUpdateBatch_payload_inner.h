@@ -229,6 +229,16 @@ public:
     bool is_manage_stock_Set() const;
     bool is_manage_stock_Valid() const;
 
+    qint32 getMinOrderQuantity() const;
+    void setMinOrderQuantity(const qint32 &min_order_quantity);
+    bool is_min_order_quantity_Set() const;
+    bool is_min_order_quantity_Valid() const;
+
+    qint32 getMaxOrderQuantity() const;
+    void setMaxOrderQuantity(const qint32 &max_order_quantity);
+    bool is_max_order_quantity_Set() const;
+    bool is_max_order_quantity_Valid() const;
+
     bool isIsFreeShipping() const;
     void setIsFreeShipping(const bool &is_free_shipping);
     bool is_is_free_shipping_Set() const;
@@ -442,6 +452,14 @@ private:
     bool m_manage_stock;
     bool m_manage_stock_isSet;
     bool m_manage_stock_isValid;
+
+    qint32 m_min_order_quantity;
+    bool m_min_order_quantity_isSet;
+    bool m_min_order_quantity_isValid;
+
+    qint32 m_max_order_quantity;
+    bool m_max_order_quantity_isSet;
+    bool m_max_order_quantity_isValid;
 
     bool m_is_free_shipping;
     bool m_is_free_shipping_isSet;

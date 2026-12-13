@@ -145,6 +145,12 @@ void OAIProductVariantUpdateBatch_payload_inner::initializeModel() {
     m_manage_stock_isSet = false;
     m_manage_stock_isValid = false;
 
+    m_min_order_quantity_isSet = false;
+    m_min_order_quantity_isValid = false;
+
+    m_max_order_quantity_isSet = false;
+    m_max_order_quantity_isValid = false;
+
     m_is_free_shipping_isSet = false;
     m_is_free_shipping_isValid = false;
 
@@ -302,6 +308,12 @@ void OAIProductVariantUpdateBatch_payload_inner::fromJsonObject(QJsonObject json
     m_manage_stock_isValid = ::OpenAPI::fromJsonValue(m_manage_stock, json[QString("manage_stock")]);
     m_manage_stock_isSet = !json[QString("manage_stock")].isNull() && m_manage_stock_isValid;
 
+    m_min_order_quantity_isValid = ::OpenAPI::fromJsonValue(m_min_order_quantity, json[QString("min_order_quantity")]);
+    m_min_order_quantity_isSet = !json[QString("min_order_quantity")].isNull() && m_min_order_quantity_isValid;
+
+    m_max_order_quantity_isValid = ::OpenAPI::fromJsonValue(m_max_order_quantity, json[QString("max_order_quantity")]);
+    m_max_order_quantity_isSet = !json[QString("max_order_quantity")].isNull() && m_max_order_quantity_isValid;
+
     m_is_free_shipping_isValid = ::OpenAPI::fromJsonValue(m_is_free_shipping, json[QString("is_free_shipping")]);
     m_is_free_shipping_isSet = !json[QString("is_free_shipping")].isNull() && m_is_free_shipping_isValid;
 
@@ -458,6 +470,12 @@ QJsonObject OAIProductVariantUpdateBatch_payload_inner::asJsonObject() const {
     }
     if (m_manage_stock_isSet) {
         obj.insert(QString("manage_stock"), ::OpenAPI::toJsonValue(m_manage_stock));
+    }
+    if (m_min_order_quantity_isSet) {
+        obj.insert(QString("min_order_quantity"), ::OpenAPI::toJsonValue(m_min_order_quantity));
+    }
+    if (m_max_order_quantity_isSet) {
+        obj.insert(QString("max_order_quantity"), ::OpenAPI::toJsonValue(m_max_order_quantity));
     }
     if (m_is_free_shipping_isSet) {
         obj.insert(QString("is_free_shipping"), ::OpenAPI::toJsonValue(m_is_free_shipping));
@@ -1090,6 +1108,38 @@ bool OAIProductVariantUpdateBatch_payload_inner::is_manage_stock_Valid() const{
     return m_manage_stock_isValid;
 }
 
+qint32 OAIProductVariantUpdateBatch_payload_inner::getMinOrderQuantity() const {
+    return m_min_order_quantity;
+}
+void OAIProductVariantUpdateBatch_payload_inner::setMinOrderQuantity(const qint32 &min_order_quantity) {
+    m_min_order_quantity = min_order_quantity;
+    m_min_order_quantity_isSet = true;
+}
+
+bool OAIProductVariantUpdateBatch_payload_inner::is_min_order_quantity_Set() const{
+    return m_min_order_quantity_isSet;
+}
+
+bool OAIProductVariantUpdateBatch_payload_inner::is_min_order_quantity_Valid() const{
+    return m_min_order_quantity_isValid;
+}
+
+qint32 OAIProductVariantUpdateBatch_payload_inner::getMaxOrderQuantity() const {
+    return m_max_order_quantity;
+}
+void OAIProductVariantUpdateBatch_payload_inner::setMaxOrderQuantity(const qint32 &max_order_quantity) {
+    m_max_order_quantity = max_order_quantity;
+    m_max_order_quantity_isSet = true;
+}
+
+bool OAIProductVariantUpdateBatch_payload_inner::is_max_order_quantity_Set() const{
+    return m_max_order_quantity_isSet;
+}
+
+bool OAIProductVariantUpdateBatch_payload_inner::is_max_order_quantity_Valid() const{
+    return m_max_order_quantity_isValid;
+}
+
 bool OAIProductVariantUpdateBatch_payload_inner::isIsFreeShipping() const {
     return m_is_free_shipping;
 }
@@ -1466,6 +1516,16 @@ bool OAIProductVariantUpdateBatch_payload_inner::isSet() const {
         }
 
         if (m_manage_stock_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_min_order_quantity_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_max_order_quantity_isSet) {
             isObjectUpdated = true;
             break;
         }

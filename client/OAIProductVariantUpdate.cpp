@@ -118,6 +118,12 @@ void OAIProductVariantUpdate::initializeModel() {
     m_reduce_quantity_isSet = false;
     m_reduce_quantity_isValid = false;
 
+    m_min_order_quantity_isSet = false;
+    m_min_order_quantity_isValid = false;
+
+    m_max_order_quantity_isSet = false;
+    m_max_order_quantity_isValid = false;
+
     m_prices_inc_tax_isSet = false;
     m_prices_inc_tax_isValid = false;
 
@@ -311,6 +317,12 @@ void OAIProductVariantUpdate::fromJsonObject(QJsonObject json) {
     m_reduce_quantity_isValid = ::OpenAPI::fromJsonValue(m_reduce_quantity, json[QString("reduce_quantity")]);
     m_reduce_quantity_isSet = !json[QString("reduce_quantity")].isNull() && m_reduce_quantity_isValid;
 
+    m_min_order_quantity_isValid = ::OpenAPI::fromJsonValue(m_min_order_quantity, json[QString("min_order_quantity")]);
+    m_min_order_quantity_isSet = !json[QString("min_order_quantity")].isNull() && m_min_order_quantity_isValid;
+
+    m_max_order_quantity_isValid = ::OpenAPI::fromJsonValue(m_max_order_quantity, json[QString("max_order_quantity")]);
+    m_max_order_quantity_isSet = !json[QString("max_order_quantity")].isNull() && m_max_order_quantity_isValid;
+
     m_prices_inc_tax_isValid = ::OpenAPI::fromJsonValue(m_prices_inc_tax, json[QString("prices_inc_tax")]);
     m_prices_inc_tax_isSet = !json[QString("prices_inc_tax")].isNull() && m_prices_inc_tax_isValid;
 
@@ -503,6 +515,12 @@ QJsonObject OAIProductVariantUpdate::asJsonObject() const {
     }
     if (m_reduce_quantity_isSet) {
         obj.insert(QString("reduce_quantity"), ::OpenAPI::toJsonValue(m_reduce_quantity));
+    }
+    if (m_min_order_quantity_isSet) {
+        obj.insert(QString("min_order_quantity"), ::OpenAPI::toJsonValue(m_min_order_quantity));
+    }
+    if (m_max_order_quantity_isSet) {
+        obj.insert(QString("max_order_quantity"), ::OpenAPI::toJsonValue(m_max_order_quantity));
     }
     if (m_prices_inc_tax_isSet) {
         obj.insert(QString("prices_inc_tax"), ::OpenAPI::toJsonValue(m_prices_inc_tax));
@@ -1052,6 +1070,38 @@ bool OAIProductVariantUpdate::is_reduce_quantity_Set() const{
 
 bool OAIProductVariantUpdate::is_reduce_quantity_Valid() const{
     return m_reduce_quantity_isValid;
+}
+
+double OAIProductVariantUpdate::getMinOrderQuantity() const {
+    return m_min_order_quantity;
+}
+void OAIProductVariantUpdate::setMinOrderQuantity(const double &min_order_quantity) {
+    m_min_order_quantity = min_order_quantity;
+    m_min_order_quantity_isSet = true;
+}
+
+bool OAIProductVariantUpdate::is_min_order_quantity_Set() const{
+    return m_min_order_quantity_isSet;
+}
+
+bool OAIProductVariantUpdate::is_min_order_quantity_Valid() const{
+    return m_min_order_quantity_isValid;
+}
+
+double OAIProductVariantUpdate::getMaxOrderQuantity() const {
+    return m_max_order_quantity;
+}
+void OAIProductVariantUpdate::setMaxOrderQuantity(const double &max_order_quantity) {
+    m_max_order_quantity = max_order_quantity;
+    m_max_order_quantity_isSet = true;
+}
+
+bool OAIProductVariantUpdate::is_max_order_quantity_Set() const{
+    return m_max_order_quantity_isSet;
+}
+
+bool OAIProductVariantUpdate::is_max_order_quantity_Valid() const{
+    return m_max_order_quantity_isValid;
 }
 
 bool OAIProductVariantUpdate::isPricesIncTax() const {
@@ -1721,6 +1771,16 @@ bool OAIProductVariantUpdate::isSet() const {
         }
 
         if (m_reduce_quantity_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_min_order_quantity_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_max_order_quantity_isSet) {
             isObjectUpdated = true;
             break;
         }

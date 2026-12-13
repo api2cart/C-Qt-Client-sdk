@@ -299,7 +299,6 @@ add_library(${PROJECT_NAME}
   OAIProductAdd_logistic_info_inner.h
   OAIProductAdd_manufacturer_info.h
   OAIProductAdd_package_details.h
-  OAIProductAdd_personalization_details.h
   OAIProductAdd_personalization_questions_inner.h
   OAIProductAdd_sales_tax.h
   OAIProductAdd_seller_profiles.h
@@ -787,7 +786,6 @@ add_library(${PROJECT_NAME}
   OAIProductAdd_logistic_info_inner.cpp
   OAIProductAdd_manufacturer_info.cpp
   OAIProductAdd_package_details.cpp
-  OAIProductAdd_personalization_details.cpp
   OAIProductAdd_personalization_questions_inner.cpp
   OAIProductAdd_sales_tax.cpp
   OAIProductAdd_seller_profiles.cpp

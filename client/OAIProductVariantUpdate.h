@@ -184,6 +184,16 @@ public:
     bool is_reduce_quantity_Set() const;
     bool is_reduce_quantity_Valid() const;
 
+    double getMinOrderQuantity() const;
+    void setMinOrderQuantity(const double &min_order_quantity);
+    bool is_min_order_quantity_Set() const;
+    bool is_min_order_quantity_Valid() const;
+
+    double getMaxOrderQuantity() const;
+    void setMaxOrderQuantity(const double &max_order_quantity);
+    bool is_max_order_quantity_Set() const;
+    bool is_max_order_quantity_Valid() const;
+
     bool isPricesIncTax() const;
     void setPricesIncTax(const bool &prices_inc_tax);
     bool is_prices_inc_tax_Set() const;
@@ -466,6 +476,14 @@ private:
     double m_reduce_quantity;
     bool m_reduce_quantity_isSet;
     bool m_reduce_quantity_isValid;
+
+    double m_min_order_quantity;
+    bool m_min_order_quantity_isSet;
+    bool m_min_order_quantity_isValid;
+
+    double m_max_order_quantity;
+    bool m_max_order_quantity_isSet;
+    bool m_max_order_quantity_isValid;
 
     bool m_prices_inc_tax;
     bool m_prices_inc_tax_isSet;

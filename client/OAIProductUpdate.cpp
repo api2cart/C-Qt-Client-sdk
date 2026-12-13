@@ -316,9 +316,6 @@ void OAIProductUpdate::initializeModel() {
     m_shop_section_id_isSet = false;
     m_shop_section_id_isValid = false;
 
-    m_personalization_details_isSet = false;
-    m_personalization_details_isValid = false;
-
     m_personalization_questions_isSet = false;
     m_personalization_questions_isValid = false;
 
@@ -644,9 +641,6 @@ void OAIProductUpdate::fromJsonObject(QJsonObject json) {
     m_shop_section_id_isValid = ::OpenAPI::fromJsonValue(m_shop_section_id, json[QString("shop_section_id")]);
     m_shop_section_id_isSet = !json[QString("shop_section_id")].isNull() && m_shop_section_id_isValid;
 
-    m_personalization_details_isValid = ::OpenAPI::fromJsonValue(m_personalization_details, json[QString("personalization_details")]);
-    m_personalization_details_isSet = !json[QString("personalization_details")].isNull() && m_personalization_details_isValid;
-
     m_personalization_questions_isValid = ::OpenAPI::fromJsonValue(m_personalization_questions, json[QString("personalization_questions")]);
     m_personalization_questions_isSet = !json[QString("personalization_questions")].isNull() && m_personalization_questions_isValid;
 
@@ -971,9 +965,6 @@ QJsonObject OAIProductUpdate::asJsonObject() const {
     }
     if (m_shop_section_id_isSet) {
         obj.insert(QString("shop_section_id"), ::OpenAPI::toJsonValue(m_shop_section_id));
-    }
-    if (m_personalization_details.isSet()) {
-        obj.insert(QString("personalization_details"), ::OpenAPI::toJsonValue(m_personalization_details));
     }
     if (m_personalization_questions.size() > 0) {
         obj.insert(QString("personalization_questions"), ::OpenAPI::toJsonValue(m_personalization_questions));
@@ -2515,22 +2506,6 @@ bool OAIProductUpdate::is_shop_section_id_Valid() const{
     return m_shop_section_id_isValid;
 }
 
-OAIProductAdd_personalization_details OAIProductUpdate::getPersonalizationDetails() const {
-    return m_personalization_details;
-}
-void OAIProductUpdate::setPersonalizationDetails(const OAIProductAdd_personalization_details &personalization_details) {
-    m_personalization_details = personalization_details;
-    m_personalization_details_isSet = true;
-}
-
-bool OAIProductUpdate::is_personalization_details_Set() const{
-    return m_personalization_details_isSet;
-}
-
-bool OAIProductUpdate::is_personalization_details_Valid() const{
-    return m_personalization_details_isValid;
-}
-
 QList<OAIProductAdd_personalization_questions_inner> OAIProductUpdate::getPersonalizationQuestions() const {
     return m_personalization_questions;
 }
@@ -3176,11 +3151,6 @@ bool OAIProductUpdate::isSet() const {
         }
 
         if (m_shop_section_id_isSet) {
-            isObjectUpdated = true;
-            break;
-        }
-
-        if (m_personalization_details.isSet()) {
             isObjectUpdated = true;
             break;
         }
