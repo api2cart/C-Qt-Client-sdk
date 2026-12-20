@@ -502,6 +502,11 @@ public:
     bool is_shopify_client_id_Set() const;
     bool is_shopify_client_id_Valid() const;
 
+    QString getShopifyRefreshToken() const;
+    void setShopifyRefreshToken(const QString &shopify_refresh_token);
+    bool is_shopify_refresh_token_Set() const;
+    bool is_shopify_refresh_token_Valid() const;
+
     QString getShopifyApiKey() const;
     void setShopifyApiKey(const QString &shopify_api_key);
     bool is_shopify_api_key_Set() const;
@@ -1355,6 +1360,10 @@ private:
     QString m_shopify_client_id;
     bool m_shopify_client_id_isSet;
     bool m_shopify_client_id_isValid;
+
+    QString m_shopify_refresh_token;
+    bool m_shopify_refresh_token_isSet;
+    bool m_shopify_refresh_token_isValid;
 
     QString m_shopify_api_key;
     bool m_shopify_api_key_isSet;

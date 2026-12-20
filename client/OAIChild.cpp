@@ -136,6 +136,9 @@ void OAIChild::initializeModel() {
     m_min_quantity_isSet = false;
     m_min_quantity_isValid = false;
 
+    m_max_quantity_isSet = false;
+    m_max_quantity_isValid = false;
+
     m_low_stock_threshold_isSet = false;
     m_low_stock_threshold_isValid = false;
 
@@ -296,6 +299,9 @@ void OAIChild::fromJsonObject(QJsonObject json) {
     m_min_quantity_isValid = ::OpenAPI::fromJsonValue(m_min_quantity, json[QString("min_quantity")]);
     m_min_quantity_isSet = !json[QString("min_quantity")].isNull() && m_min_quantity_isValid;
 
+    m_max_quantity_isValid = ::OpenAPI::fromJsonValue(m_max_quantity, json[QString("max_quantity")]);
+    m_max_quantity_isSet = !json[QString("max_quantity")].isNull() && m_max_quantity_isValid;
+
     m_low_stock_threshold_isValid = ::OpenAPI::fromJsonValue(m_low_stock_threshold, json[QString("low_stock_threshold")]);
     m_low_stock_threshold_isSet = !json[QString("low_stock_threshold")].isNull() && m_low_stock_threshold_isValid;
 
@@ -455,6 +461,9 @@ QJsonObject OAIChild::asJsonObject() const {
     }
     if (m_min_quantity_isSet) {
         obj.insert(QString("min_quantity"), ::OpenAPI::toJsonValue(m_min_quantity));
+    }
+    if (m_max_quantity_isSet) {
+        obj.insert(QString("max_quantity"), ::OpenAPI::toJsonValue(m_max_quantity));
     }
     if (m_low_stock_threshold_isSet) {
         obj.insert(QString("low_stock_threshold"), ::OpenAPI::toJsonValue(m_low_stock_threshold));
@@ -1051,6 +1060,22 @@ bool OAIChild::is_min_quantity_Valid() const{
     return m_min_quantity_isValid;
 }
 
+double OAIChild::getMaxQuantity() const {
+    return m_max_quantity;
+}
+void OAIChild::setMaxQuantity(const double &max_quantity) {
+    m_max_quantity = max_quantity;
+    m_max_quantity_isSet = true;
+}
+
+bool OAIChild::is_max_quantity_Set() const{
+    return m_max_quantity_isSet;
+}
+
+bool OAIChild::is_max_quantity_Valid() const{
+    return m_max_quantity_isValid;
+}
+
 double OAIChild::getLowStockThreshold() const {
     return m_low_stock_threshold;
 }
@@ -1476,6 +1501,11 @@ bool OAIChild::isSet() const {
         }
 
         if (m_min_quantity_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_max_quantity_isSet) {
             isObjectUpdated = true;
             break;
         }

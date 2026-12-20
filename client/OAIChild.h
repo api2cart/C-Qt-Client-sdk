@@ -223,6 +223,11 @@ public:
     bool is_min_quantity_Set() const;
     bool is_min_quantity_Valid() const;
 
+    double getMaxQuantity() const;
+    void setMaxQuantity(const double &max_quantity);
+    bool is_max_quantity_Set() const;
+    bool is_max_quantity_Valid() const;
+
     double getLowStockThreshold() const;
     void setLowStockThreshold(const double &low_stock_threshold);
     bool is_low_stock_threshold_Set() const;
@@ -444,6 +449,10 @@ private:
     double m_min_quantity;
     bool m_min_quantity_isSet;
     bool m_min_quantity_isValid;
+
+    double m_max_quantity;
+    bool m_max_quantity_isSet;
+    bool m_max_quantity_isValid;
 
     double m_low_stock_threshold;
     bool m_low_stock_threshold_isSet;

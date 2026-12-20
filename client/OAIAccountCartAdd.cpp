@@ -310,6 +310,9 @@ void OAIAccountCartAdd::initializeModel() {
     m_shopify_client_id_isSet = false;
     m_shopify_client_id_isValid = false;
 
+    m_shopify_refresh_token_isSet = false;
+    m_shopify_refresh_token_isValid = false;
+
     m_shopify_api_key_isSet = false;
     m_shopify_api_key_isValid = false;
 
@@ -884,6 +887,9 @@ void OAIAccountCartAdd::fromJsonObject(QJsonObject json) {
     m_shopify_client_id_isValid = ::OpenAPI::fromJsonValue(m_shopify_client_id, json[QString("shopify_client_id")]);
     m_shopify_client_id_isSet = !json[QString("shopify_client_id")].isNull() && m_shopify_client_id_isValid;
 
+    m_shopify_refresh_token_isValid = ::OpenAPI::fromJsonValue(m_shopify_refresh_token, json[QString("shopify_refresh_token")]);
+    m_shopify_refresh_token_isSet = !json[QString("shopify_refresh_token")].isNull() && m_shopify_refresh_token_isValid;
+
     m_shopify_api_key_isValid = ::OpenAPI::fromJsonValue(m_shopify_api_key, json[QString("shopify_api_key")]);
     m_shopify_api_key_isSet = !json[QString("shopify_api_key")].isNull() && m_shopify_api_key_isValid;
 
@@ -1457,6 +1463,9 @@ QJsonObject OAIAccountCartAdd::asJsonObject() const {
     }
     if (m_shopify_client_id_isSet) {
         obj.insert(QString("shopify_client_id"), ::OpenAPI::toJsonValue(m_shopify_client_id));
+    }
+    if (m_shopify_refresh_token_isSet) {
+        obj.insert(QString("shopify_refresh_token"), ::OpenAPI::toJsonValue(m_shopify_refresh_token));
     }
     if (m_shopify_api_key_isSet) {
         obj.insert(QString("shopify_api_key"), ::OpenAPI::toJsonValue(m_shopify_api_key));
@@ -3219,6 +3228,22 @@ bool OAIAccountCartAdd::is_shopify_client_id_Set() const{
 
 bool OAIAccountCartAdd::is_shopify_client_id_Valid() const{
     return m_shopify_client_id_isValid;
+}
+
+QString OAIAccountCartAdd::getShopifyRefreshToken() const {
+    return m_shopify_refresh_token;
+}
+void OAIAccountCartAdd::setShopifyRefreshToken(const QString &shopify_refresh_token) {
+    m_shopify_refresh_token = shopify_refresh_token;
+    m_shopify_refresh_token_isSet = true;
+}
+
+bool OAIAccountCartAdd::is_shopify_refresh_token_Set() const{
+    return m_shopify_refresh_token_isSet;
+}
+
+bool OAIAccountCartAdd::is_shopify_refresh_token_Valid() const{
+    return m_shopify_refresh_token_isValid;
 }
 
 QString OAIAccountCartAdd::getShopifyApiKey() const {
@@ -5216,6 +5241,11 @@ bool OAIAccountCartAdd::isSet() const {
         }
 
         if (m_shopify_client_id_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_shopify_refresh_token_isSet) {
             isObjectUpdated = true;
             break;
         }

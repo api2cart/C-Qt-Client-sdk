@@ -52,6 +52,8 @@ void OAIOrderApi::initializeServerConfigs() {
     _serverIndices.insert("orderInfo", 0);
     _serverConfigs.insert("orderInvoiceAdd", defaultConf);
     _serverIndices.insert("orderInvoiceAdd", 0);
+    _serverConfigs.insert("orderInvoiceDelete", defaultConf);
+    _serverIndices.insert("orderInvoiceDelete", 0);
     _serverConfigs.insert("orderInvoiceList", defaultConf);
     _serverIndices.insert("orderInvoiceList", 0);
     _serverConfigs.insert("orderList", defaultConf);
@@ -1759,6 +1761,130 @@ void OAIOrderApi::orderInvoiceAddCallback(OAIHttpRequestWorker *worker) {
 
         Q_EMIT orderInvoiceAddSignalError(output, error_type, error_str);
         Q_EMIT orderInvoiceAddSignalErrorFull(worker, error_type, error_str);
+    }
+}
+
+void OAIOrderApi::orderInvoiceDelete(const QString &id, const QString &order_id, const ::OpenAPI::OptionalParam<QString> &store_id) {
+    QString fullPath = QString(_serverConfigs["orderInvoiceDelete"][_serverIndices.value("orderInvoiceDelete")].URL()+"/order.invoice.delete.json");
+    
+    if (_apiKeys.contains("StoreKeyAuth")) {
+        addHeaders("StoreKeyAuth",_apiKeys.find("StoreKeyAuth").value());
+    }
+    
+    if (_apiKeys.contains("ApiKeyAuth")) {
+        addHeaders("ApiKeyAuth",_apiKeys.find("ApiKeyAuth").value());
+    }
+    
+    QString queryPrefix, querySuffix, queryDelimiter, queryStyle;
+    
+    {
+        queryStyle = "form";
+        if (queryStyle == "")
+            queryStyle = "form";
+        queryPrefix = getParamStylePrefix(queryStyle);
+        querySuffix = getParamStyleSuffix(queryStyle);
+        queryDelimiter = getParamStyleDelimiter(queryStyle, "id", true);
+        if (fullPath.indexOf("?") > 0)
+            fullPath.append(queryPrefix);
+        else
+            fullPath.append("?");
+
+        fullPath.append(QUrl::toPercentEncoding("id")).append(querySuffix).append(QUrl::toPercentEncoding(::OpenAPI::toStringValue(id)));
+    }
+    
+    {
+        queryStyle = "form";
+        if (queryStyle == "")
+            queryStyle = "form";
+        queryPrefix = getParamStylePrefix(queryStyle);
+        querySuffix = getParamStyleSuffix(queryStyle);
+        queryDelimiter = getParamStyleDelimiter(queryStyle, "order_id", true);
+        if (fullPath.indexOf("?") > 0)
+            fullPath.append(queryPrefix);
+        else
+            fullPath.append("?");
+
+        fullPath.append(QUrl::toPercentEncoding("order_id")).append(querySuffix).append(QUrl::toPercentEncoding(::OpenAPI::toStringValue(order_id)));
+    }
+    if (store_id.hasValue())
+    {
+        queryStyle = "form";
+        if (queryStyle == "")
+            queryStyle = "form";
+        queryPrefix = getParamStylePrefix(queryStyle);
+        querySuffix = getParamStyleSuffix(queryStyle);
+        queryDelimiter = getParamStyleDelimiter(queryStyle, "store_id", true);
+        if (fullPath.indexOf("?") > 0)
+            fullPath.append(queryPrefix);
+        else
+            fullPath.append("?");
+
+        fullPath.append(QUrl::toPercentEncoding("store_id")).append(querySuffix).append(QUrl::toPercentEncoding(::OpenAPI::toStringValue(store_id.stringValue())));
+    }
+    OAIHttpRequestWorker *worker = new OAIHttpRequestWorker(this, _manager);
+    worker->setTimeOut(_timeOut);
+    worker->setWorkingDirectory(_workingDirectory);
+    OAIHttpRequestInput input(fullPath, "DELETE");
+
+
+    for (auto keyValueIt = _defaultHeaders.keyValueBegin(); keyValueIt != _defaultHeaders.keyValueEnd(); keyValueIt++) {
+        input.headers.insert(keyValueIt->first, keyValueIt->second);
+    }
+
+
+    connect(worker, &OAIHttpRequestWorker::on_execution_finished, this, &OAIOrderApi::orderInvoiceDeleteCallback);
+    connect(this, &OAIOrderApi::abortRequestsSignal, worker, &QObject::deleteLater);
+    connect(worker, &QObject::destroyed, this, [this] {
+        if (findChildren<OAIHttpRequestWorker*>().count() == 0) {
+            Q_EMIT allPendingRequestsCompleted();
+        }
+    });
+
+    worker->execute(&input);
+}
+
+void OAIOrderApi::orderInvoiceDeleteCallback(OAIHttpRequestWorker *worker) {
+    QString error_str = worker->error_str;
+    QNetworkReply::NetworkError error_type = worker->error_type;
+
+    if (worker->error_type != QNetworkReply::NoError) {
+        error_str = QString("%1, %2").arg(worker->error_str, QString(worker->response));
+    }
+    OAIAttributeValueDelete_200_response output(QString(worker->response));
+    worker->deleteLater();
+
+    if (worker->error_type == QNetworkReply::NoError) {
+        Q_EMIT orderInvoiceDeleteSignal(output);
+        Q_EMIT orderInvoiceDeleteSignalFull(worker, output);
+    } else {
+
+#if defined(_MSC_VER)
+// For MSVC
+#pragma warning(push)
+#pragma warning(disable : 4996)
+#elif defined(__clang__)
+// For Clang
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+#elif defined(__GNUC__)
+// For GCC
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif
+
+        Q_EMIT orderInvoiceDeleteSignalE(output, error_type, error_str);
+        Q_EMIT orderInvoiceDeleteSignalEFull(worker, error_type, error_str);
+
+#if defined(_MSC_VER)
+#pragma warning(pop)
+#elif defined(__clang__)
+#pragma clang diagnostic pop
+#elif defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
+
+        Q_EMIT orderInvoiceDeleteSignalError(output, error_type, error_str);
+        Q_EMIT orderInvoiceDeleteSignalErrorFull(worker, error_type, error_str);
     }
 }
 

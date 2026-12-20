@@ -175,6 +175,13 @@ public:
     virtual void orderInvoiceAdd(const OAIOrderInvoiceAdd &oai_order_invoice_add);
 
     /**
+    * @param[in]  id QString [required]
+    * @param[in]  order_id QString [required]
+    * @param[in]  store_id QString [optional]
+    */
+    virtual void orderInvoiceDelete(const QString &id, const QString &order_id, const ::OpenAPI::OptionalParam<QString> &store_id = ::OpenAPI::OptionalParam<QString>());
+
+    /**
     * @param[in]  count qint32 [optional]
     * @param[in]  page_cursor QString [optional]
     * @param[in]  order_ids QString [optional]
@@ -402,6 +409,7 @@ private:
     void orderFulfillmentStatusListCallback(OAIHttpRequestWorker *worker);
     void orderInfoCallback(OAIHttpRequestWorker *worker);
     void orderInvoiceAddCallback(OAIHttpRequestWorker *worker);
+    void orderInvoiceDeleteCallback(OAIHttpRequestWorker *worker);
     void orderInvoiceListCallback(OAIHttpRequestWorker *worker);
     void orderListCallback(OAIHttpRequestWorker *worker);
     void orderPreestimateShippingListCallback(OAIHttpRequestWorker *worker);
@@ -432,6 +440,7 @@ Q_SIGNALS:
     void orderFulfillmentStatusListSignal(OAIModel_Response_Order_FulfillmentStatus_List summary);
     void orderInfoSignal(OAIOrderInfo_200_response summary);
     void orderInvoiceAddSignal(OAIAttributeAdd_200_response summary);
+    void orderInvoiceDeleteSignal(OAIAttributeValueDelete_200_response summary);
     void orderInvoiceListSignal(OAIModel_Response_Order_Invoice_List summary);
     void orderListSignal(OAIModel_Response_Order_List summary);
     void orderPreestimateShippingListSignal(OAIModel_Response_Order_PreestimateShipping_List summary);
@@ -461,6 +470,7 @@ Q_SIGNALS:
     void orderFulfillmentStatusListSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Order_FulfillmentStatus_List summary);
     void orderInfoSignalFull(OAIHttpRequestWorker *worker, OAIOrderInfo_200_response summary);
     void orderInvoiceAddSignalFull(OAIHttpRequestWorker *worker, OAIAttributeAdd_200_response summary);
+    void orderInvoiceDeleteSignalFull(OAIHttpRequestWorker *worker, OAIAttributeValueDelete_200_response summary);
     void orderInvoiceListSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Order_Invoice_List summary);
     void orderListSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Order_List summary);
     void orderPreestimateShippingListSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Order_PreestimateShipping_List summary);
@@ -505,6 +515,9 @@ Q_SIGNALS:
     Q_DECL_DEPRECATED_X("Use orderInvoiceAddSignalError() instead")
     void orderInvoiceAddSignalE(OAIAttributeAdd_200_response summary, QNetworkReply::NetworkError error_type, QString error_str);
     void orderInvoiceAddSignalError(OAIAttributeAdd_200_response summary, QNetworkReply::NetworkError error_type, const QString &error_str);
+    Q_DECL_DEPRECATED_X("Use orderInvoiceDeleteSignalError() instead")
+    void orderInvoiceDeleteSignalE(OAIAttributeValueDelete_200_response summary, QNetworkReply::NetworkError error_type, QString error_str);
+    void orderInvoiceDeleteSignalError(OAIAttributeValueDelete_200_response summary, QNetworkReply::NetworkError error_type, const QString &error_str);
     Q_DECL_DEPRECATED_X("Use orderInvoiceListSignalError() instead")
     void orderInvoiceListSignalE(OAIModel_Response_Order_Invoice_List summary, QNetworkReply::NetworkError error_type, QString error_str);
     void orderInvoiceListSignalError(OAIModel_Response_Order_Invoice_List summary, QNetworkReply::NetworkError error_type, const QString &error_str);
@@ -587,6 +600,9 @@ Q_SIGNALS:
     Q_DECL_DEPRECATED_X("Use orderInvoiceAddSignalErrorFull() instead")
     void orderInvoiceAddSignalEFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, QString error_str);
     void orderInvoiceAddSignalErrorFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, const QString &error_str);
+    Q_DECL_DEPRECATED_X("Use orderInvoiceDeleteSignalErrorFull() instead")
+    void orderInvoiceDeleteSignalEFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, QString error_str);
+    void orderInvoiceDeleteSignalErrorFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, const QString &error_str);
     Q_DECL_DEPRECATED_X("Use orderInvoiceListSignalErrorFull() instead")
     void orderInvoiceListSignalEFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, QString error_str);
     void orderInvoiceListSignalErrorFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, const QString &error_str);
