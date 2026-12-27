@@ -148,6 +148,10 @@ client/OAICartPluginList_200_response.cpp
 client/OAICartPluginList_200_response.h
 client/OAICartPluginList_200_response_result.cpp
 client/OAICartPluginList_200_response_result.h
+client/OAICartProxyCall.cpp
+client/OAICartProxyCall.h
+client/OAICartProxyCall_query_inner.cpp
+client/OAICartProxyCall_query_inner.h
 client/OAICartScriptAdd_200_response.cpp
 client/OAICartScriptAdd_200_response.h
 client/OAICartScriptAdd_200_response_result.cpp
@@ -279,6 +283,8 @@ client/OAIHelpers.cpp
 client/OAIHelpers.h
 client/OAIHttpFileElement.cpp
 client/OAIHttpFileElement.h
+client/OAIHttpHeader.cpp
+client/OAIHttpHeader.h
 client/OAIHttpRequest.cpp
 client/OAIHttpRequest.h
 client/OAIImage.cpp
@@ -323,6 +329,8 @@ client/OAIModel_Response_Cart_MetaData_List.cpp
 client/OAIModel_Response_Cart_MetaData_List.h
 client/OAIModel_Response_Cart_Methods.cpp
 client/OAIModel_Response_Cart_Methods.h
+client/OAIModel_Response_Cart_ProxyCall.cpp
+client/OAIModel_Response_Cart_ProxyCall.h
 client/OAIModel_Response_Cart_Script_List.cpp
 client/OAIModel_Response_Cart_Script_List.h
 client/OAIModel_Response_Cart_ShippingZones_List.cpp
@@ -812,6 +820,8 @@ client/OAIResponse_Cart_MetaData_List_Result.cpp
 client/OAIResponse_Cart_MetaData_List_Result.h
 client/OAIResponse_Cart_Methods_Result.cpp
 client/OAIResponse_Cart_Methods_Result.h
+client/OAIResponse_Cart_ProxyCall_Result.cpp
+client/OAIResponse_Cart_ProxyCall_Result.h
 client/OAIResponse_Cart_Script_List_Result.cpp
 client/OAIResponse_Cart_Script_List_Result.h
 client/OAIResponse_Cart_ShippingZones_List_Result.cpp

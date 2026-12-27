@@ -232,6 +232,9 @@ void OAIProductAdd::initializeModel() {
     m_image_name_isSet = false;
     m_image_name_isValid = false;
 
+    m_image_content_isSet = false;
+    m_image_content_isValid = false;
+
     m_additional_image_urls_isSet = false;
     m_additional_image_urls_isValid = false;
 
@@ -641,6 +644,9 @@ void OAIProductAdd::fromJsonObject(QJsonObject json) {
     m_image_name_isValid = ::OpenAPI::fromJsonValue(m_image_name, json[QString("image_name")]);
     m_image_name_isSet = !json[QString("image_name")].isNull() && m_image_name_isValid;
 
+    m_image_content_isValid = ::OpenAPI::fromJsonValue(m_image_content, json[QString("image_content")]);
+    m_image_content_isSet = !json[QString("image_content")].isNull() && m_image_content_isValid;
+
     m_additional_image_urls_isValid = ::OpenAPI::fromJsonValue(m_additional_image_urls, json[QString("additional_image_urls")]);
     m_additional_image_urls_isSet = !json[QString("additional_image_urls")].isNull() && m_additional_image_urls_isValid;
 
@@ -1049,6 +1055,9 @@ QJsonObject OAIProductAdd::asJsonObject() const {
     }
     if (m_image_name_isSet) {
         obj.insert(QString("image_name"), ::OpenAPI::toJsonValue(m_image_name));
+    }
+    if (m_image_content_isSet) {
+        obj.insert(QString("image_content"), ::OpenAPI::toJsonValue(m_image_content));
     }
     if (m_additional_image_urls.size() > 0) {
         obj.insert(QString("additional_image_urls"), ::OpenAPI::toJsonValue(m_additional_image_urls));
@@ -2308,6 +2317,22 @@ bool OAIProductAdd::is_image_name_Set() const{
 
 bool OAIProductAdd::is_image_name_Valid() const{
     return m_image_name_isValid;
+}
+
+QString OAIProductAdd::getImageContent() const {
+    return m_image_content;
+}
+void OAIProductAdd::setImageContent(const QString &image_content) {
+    m_image_content = image_content;
+    m_image_content_isSet = true;
+}
+
+bool OAIProductAdd::is_image_content_Set() const{
+    return m_image_content_isSet;
+}
+
+bool OAIProductAdd::is_image_content_Valid() const{
+    return m_image_content_isValid;
 }
 
 QList<QString> OAIProductAdd::getAdditionalImageUrls() const {
@@ -3711,6 +3736,11 @@ bool OAIProductAdd::isSet() const {
         }
 
         if (m_image_name_isSet) {
+            isObjectUpdated = true;
+            break;
+        }
+
+        if (m_image_content_isSet) {
             isObjectUpdated = true;
             break;
         }

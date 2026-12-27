@@ -77,6 +77,8 @@ add_library(${PROJECT_NAME}
   OAICartInfo_200_response.h
   OAICartPluginList_200_response.h
   OAICartPluginList_200_response_result.h
+  OAICartProxyCall.h
+  OAICartProxyCall_query_inner.h
   OAICartScriptAdd_200_response.h
   OAICartScriptAdd_200_response_result.h
   OAICartValidate_200_response.h
@@ -138,6 +140,7 @@ add_library(${PROJECT_NAME}
   OAICustomer_WishList_Item.h
   OAIDiscount.h
   OAIGiftCard.h
+  OAIHttpHeader.h
   OAIImage.h
   OAIInfo.h
   OAILanguage.h
@@ -158,6 +161,7 @@ add_library(${PROJECT_NAME}
   OAIModel_Response_Cart_Giftcard_Count.h
   OAIModel_Response_Cart_MetaData_List.h
   OAIModel_Response_Cart_Methods.h
+  OAIModel_Response_Cart_ProxyCall.h
   OAIModel_Response_Cart_Script_List.h
   OAIModel_Response_Cart_ShippingZones_List.h
   OAIModel_Response_Category_Assign.h
@@ -399,6 +403,7 @@ add_library(${PROJECT_NAME}
   OAIResponse_Cart_Giftcard_List_Result.h
   OAIResponse_Cart_MetaData_List_Result.h
   OAIResponse_Cart_Methods_Result.h
+  OAIResponse_Cart_ProxyCall_Result.h
   OAIResponse_Cart_Script_List_Result.h
   OAIResponse_Cart_ShippingZones_List_Result.h
   OAIResponse_Category_Assign_Result.h
@@ -564,6 +569,8 @@ add_library(${PROJECT_NAME}
   OAICartInfo_200_response.cpp
   OAICartPluginList_200_response.cpp
   OAICartPluginList_200_response_result.cpp
+  OAICartProxyCall.cpp
+  OAICartProxyCall_query_inner.cpp
   OAICartScriptAdd_200_response.cpp
   OAICartScriptAdd_200_response_result.cpp
   OAICartValidate_200_response.cpp
@@ -625,6 +632,7 @@ add_library(${PROJECT_NAME}
   OAICustomer_WishList_Item.cpp
   OAIDiscount.cpp
   OAIGiftCard.cpp
+  OAIHttpHeader.cpp
   OAIImage.cpp
   OAIInfo.cpp
   OAILanguage.cpp
@@ -645,6 +653,7 @@ add_library(${PROJECT_NAME}
   OAIModel_Response_Cart_Giftcard_Count.cpp
   OAIModel_Response_Cart_MetaData_List.cpp
   OAIModel_Response_Cart_Methods.cpp
+  OAIModel_Response_Cart_ProxyCall.cpp
   OAIModel_Response_Cart_Script_List.cpp
   OAIModel_Response_Cart_ShippingZones_List.cpp
   OAIModel_Response_Category_Assign.cpp
@@ -886,6 +895,7 @@ add_library(${PROJECT_NAME}
   OAIResponse_Cart_Giftcard_List_Result.cpp
   OAIResponse_Cart_MetaData_List_Result.cpp
   OAIResponse_Cart_Methods_Result.cpp
+  OAIResponse_Cart_ProxyCall_Result.cpp
   OAIResponse_Cart_Script_List_Result.cpp
   OAIResponse_Cart_ShippingZones_List_Result.cpp
   OAIResponse_Category_Assign_Result.cpp

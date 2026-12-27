@@ -400,6 +400,11 @@ public:
     bool is_image_name_Set() const;
     bool is_image_name_Valid() const;
 
+    QString getImageContent() const;
+    void setImageContent(const QString &image_content);
+    bool is_image_content_Set() const;
+    bool is_image_content_Valid() const;
+
     QList<QString> getAdditionalImageUrls() const;
     void setAdditionalImageUrls(const QList<QString> &additional_image_urls);
     bool is_additional_image_urls_Set() const;
@@ -1004,6 +1009,10 @@ private:
     QString m_image_name;
     bool m_image_name_isSet;
     bool m_image_name_isValid;
+
+    QString m_image_content;
+    bool m_image_content_isSet;
+    bool m_image_content_isValid;
 
     QList<QString> m_additional_image_urls;
     bool m_additional_image_urls_isSet;

@@ -27,6 +27,7 @@
 #include "OAICartGiftcardAdd_200_response.h"
 #include "OAICartInfo_200_response.h"
 #include "OAICartPluginList_200_response.h"
+#include "OAICartProxyCall.h"
 #include "OAICartScriptAdd_200_response.h"
 #include "OAICartValidate_200_response.h"
 #include "OAIModel_Response_Cart_CatalogPriceRules_Count.h"
@@ -37,6 +38,7 @@
 #include "OAIModel_Response_Cart_Giftcard_Count.h"
 #include "OAIModel_Response_Cart_MetaData_List.h"
 #include "OAIModel_Response_Cart_Methods.h"
+#include "OAIModel_Response_Cart_ProxyCall.h"
 #include "OAIModel_Response_Cart_Script_List.h"
 #include "OAIModel_Response_Cart_ShippingZones_List.h"
 #include <QString>
@@ -242,6 +244,11 @@ public:
     virtual void cartPluginList(const ::OpenAPI::OptionalParam<qint32> &start = ::OpenAPI::OptionalParam<qint32>(), const ::OpenAPI::OptionalParam<qint32> &count = ::OpenAPI::OptionalParam<qint32>(), const ::OpenAPI::OptionalParam<QString> &store_id = ::OpenAPI::OptionalParam<QString>());
 
     /**
+    * @param[in]  oai_cart_proxy_call OAICartProxyCall [required]
+    */
+    virtual void cartProxyCall(const OAICartProxyCall &oai_cart_proxy_call);
+
+    /**
     * @param[in]  name QString [optional]
     * @param[in]  description QString [optional]
     * @param[in]  html QString [optional]
@@ -332,6 +339,7 @@ private:
     void cartMetaDataUnsetCallback(OAIHttpRequestWorker *worker);
     void cartMethodsCallback(OAIHttpRequestWorker *worker);
     void cartPluginListCallback(OAIHttpRequestWorker *worker);
+    void cartProxyCallCallback(OAIHttpRequestWorker *worker);
     void cartScriptAddCallback(OAIHttpRequestWorker *worker);
     void cartScriptDeleteCallback(OAIHttpRequestWorker *worker);
     void cartScriptListCallback(OAIHttpRequestWorker *worker);
@@ -358,6 +366,7 @@ Q_SIGNALS:
     void cartMetaDataUnsetSignal(OAIBasketLiveShippingServiceDelete_200_response summary);
     void cartMethodsSignal(OAIModel_Response_Cart_Methods summary);
     void cartPluginListSignal(OAICartPluginList_200_response summary);
+    void cartProxyCallSignal(OAIModel_Response_Cart_ProxyCall summary);
     void cartScriptAddSignal(OAICartScriptAdd_200_response summary);
     void cartScriptDeleteSignal(OAIAttributeDelete_200_response summary);
     void cartScriptListSignal(OAIModel_Response_Cart_Script_List summary);
@@ -383,6 +392,7 @@ Q_SIGNALS:
     void cartMetaDataUnsetSignalFull(OAIHttpRequestWorker *worker, OAIBasketLiveShippingServiceDelete_200_response summary);
     void cartMethodsSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Cart_Methods summary);
     void cartPluginListSignalFull(OAIHttpRequestWorker *worker, OAICartPluginList_200_response summary);
+    void cartProxyCallSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Cart_ProxyCall summary);
     void cartScriptAddSignalFull(OAIHttpRequestWorker *worker, OAICartScriptAdd_200_response summary);
     void cartScriptDeleteSignalFull(OAIHttpRequestWorker *worker, OAIAttributeDelete_200_response summary);
     void cartScriptListSignalFull(OAIHttpRequestWorker *worker, OAIModel_Response_Cart_Script_List summary);
@@ -443,6 +453,9 @@ Q_SIGNALS:
     Q_DECL_DEPRECATED_X("Use cartPluginListSignalError() instead")
     void cartPluginListSignalE(OAICartPluginList_200_response summary, QNetworkReply::NetworkError error_type, QString error_str);
     void cartPluginListSignalError(OAICartPluginList_200_response summary, QNetworkReply::NetworkError error_type, const QString &error_str);
+    Q_DECL_DEPRECATED_X("Use cartProxyCallSignalError() instead")
+    void cartProxyCallSignalE(OAIModel_Response_Cart_ProxyCall summary, QNetworkReply::NetworkError error_type, QString error_str);
+    void cartProxyCallSignalError(OAIModel_Response_Cart_ProxyCall summary, QNetworkReply::NetworkError error_type, const QString &error_str);
     Q_DECL_DEPRECATED_X("Use cartScriptAddSignalError() instead")
     void cartScriptAddSignalE(OAICartScriptAdd_200_response summary, QNetworkReply::NetworkError error_type, QString error_str);
     void cartScriptAddSignalError(OAICartScriptAdd_200_response summary, QNetworkReply::NetworkError error_type, const QString &error_str);
@@ -513,6 +526,9 @@ Q_SIGNALS:
     Q_DECL_DEPRECATED_X("Use cartPluginListSignalErrorFull() instead")
     void cartPluginListSignalEFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, QString error_str);
     void cartPluginListSignalErrorFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, const QString &error_str);
+    Q_DECL_DEPRECATED_X("Use cartProxyCallSignalErrorFull() instead")
+    void cartProxyCallSignalEFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, QString error_str);
+    void cartProxyCallSignalErrorFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, const QString &error_str);
     Q_DECL_DEPRECATED_X("Use cartScriptAddSignalErrorFull() instead")
     void cartScriptAddSignalEFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, QString error_str);
     void cartScriptAddSignalErrorFull(OAIHttpRequestWorker *worker, QNetworkReply::NetworkError error_type, const QString &error_str);

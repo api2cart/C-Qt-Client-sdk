@@ -68,6 +68,8 @@ HEADERS += \
     $${PWD}/OAICartInfo_200_response.h \
     $${PWD}/OAICartPluginList_200_response.h \
     $${PWD}/OAICartPluginList_200_response_result.h \
+    $${PWD}/OAICartProxyCall.h \
+    $${PWD}/OAICartProxyCall_query_inner.h \
     $${PWD}/OAICartScriptAdd_200_response.h \
     $${PWD}/OAICartScriptAdd_200_response_result.h \
     $${PWD}/OAICartValidate_200_response.h \
@@ -129,6 +131,7 @@ HEADERS += \
     $${PWD}/OAICustomer_WishList_Item.h \
     $${PWD}/OAIDiscount.h \
     $${PWD}/OAIGiftCard.h \
+    $${PWD}/OAIHttpHeader.h \
     $${PWD}/OAIImage.h \
     $${PWD}/OAIInfo.h \
     $${PWD}/OAILanguage.h \
@@ -149,6 +152,7 @@ HEADERS += \
     $${PWD}/OAIModel_Response_Cart_Giftcard_Count.h \
     $${PWD}/OAIModel_Response_Cart_MetaData_List.h \
     $${PWD}/OAIModel_Response_Cart_Methods.h \
+    $${PWD}/OAIModel_Response_Cart_ProxyCall.h \
     $${PWD}/OAIModel_Response_Cart_Script_List.h \
     $${PWD}/OAIModel_Response_Cart_ShippingZones_List.h \
     $${PWD}/OAIModel_Response_Category_Assign.h \
@@ -390,6 +394,7 @@ HEADERS += \
     $${PWD}/OAIResponse_Cart_Giftcard_List_Result.h \
     $${PWD}/OAIResponse_Cart_MetaData_List_Result.h \
     $${PWD}/OAIResponse_Cart_Methods_Result.h \
+    $${PWD}/OAIResponse_Cart_ProxyCall_Result.h \
     $${PWD}/OAIResponse_Cart_Script_List_Result.h \
     $${PWD}/OAIResponse_Cart_ShippingZones_List_Result.h \
     $${PWD}/OAIResponse_Category_Assign_Result.h \
@@ -560,6 +565,8 @@ SOURCES += \
     $${PWD}/OAICartInfo_200_response.cpp \
     $${PWD}/OAICartPluginList_200_response.cpp \
     $${PWD}/OAICartPluginList_200_response_result.cpp \
+    $${PWD}/OAICartProxyCall.cpp \
+    $${PWD}/OAICartProxyCall_query_inner.cpp \
     $${PWD}/OAICartScriptAdd_200_response.cpp \
     $${PWD}/OAICartScriptAdd_200_response_result.cpp \
     $${PWD}/OAICartValidate_200_response.cpp \
@@ -621,6 +628,7 @@ SOURCES += \
     $${PWD}/OAICustomer_WishList_Item.cpp \
     $${PWD}/OAIDiscount.cpp \
     $${PWD}/OAIGiftCard.cpp \
+    $${PWD}/OAIHttpHeader.cpp \
     $${PWD}/OAIImage.cpp \
     $${PWD}/OAIInfo.cpp \
     $${PWD}/OAILanguage.cpp \
@@ -641,6 +649,7 @@ SOURCES += \
     $${PWD}/OAIModel_Response_Cart_Giftcard_Count.cpp \
     $${PWD}/OAIModel_Response_Cart_MetaData_List.cpp \
     $${PWD}/OAIModel_Response_Cart_Methods.cpp \
+    $${PWD}/OAIModel_Response_Cart_ProxyCall.cpp \
     $${PWD}/OAIModel_Response_Cart_Script_List.cpp \
     $${PWD}/OAIModel_Response_Cart_ShippingZones_List.cpp \
     $${PWD}/OAIModel_Response_Category_Assign.cpp \
@@ -882,6 +891,7 @@ SOURCES += \
     $${PWD}/OAIResponse_Cart_Giftcard_List_Result.cpp \
     $${PWD}/OAIResponse_Cart_MetaData_List_Result.cpp \
     $${PWD}/OAIResponse_Cart_Methods_Result.cpp \
+    $${PWD}/OAIResponse_Cart_ProxyCall_Result.cpp \
     $${PWD}/OAIResponse_Cart_Script_List_Result.cpp \
     $${PWD}/OAIResponse_Cart_ShippingZones_List_Result.cpp \
     $${PWD}/OAIResponse_Category_Assign_Result.cpp \
